@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Takeaways | Writing to Learn in Teams</title>
+
+    <style>
+
+        /* GENERAL PAGE DESIGN */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #ffffff;
+            color: #222222;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .container {
+            max-width: 1500px;
+            width: 94%;
+            margin: 0 auto;
+        }
+
+        /* NAVIGATION BAR */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 25px 35px 15px;
+            border-bottom: 2px solid #205f6e;
+        }
+
+        nav a,
+        .dropdown-button {
+            display: block;
+            padding: 13px 25px;
+            color: #222222;
+            text-decoration: none;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        nav a:hover,
+        .dropdown-button:hover {
+            background-color: #8acdc6;
+        }
+
+        nav a.active {
+            background-color: #205f6e;
+            color: #ffffff;
+        }
+
+        /* CHAPTER DROPDOWN */
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-button {
+            cursor: pointer;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .dropdown-button::-webkit-details-marker {
+            display: none;
+        }
+
+        .dropdown-button::after {
+            content: " ▾";
+            margin-left: 8px;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 185px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .dropdown-content a {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 19px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #205f6e;
+            outline-offset: 3px;
+        }
+
+        /* MAIN TAKEAWAYS CONTENT */
+
+        .takeaways-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 65px 30px;
+        }
+
+        .page-label {
+            color: #205f6e;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 4vw, 54px);
+            font-weight: normal;
+            line-height: 1.2;
+            margin: 0 0 20px;
+        }
+
+        .page-information {
+            font-size: 18px;
+            color: #555555;
+            font-style: italic;
+        }
+
+        .accent-line {
+            width: 100px;
+            height: 4px;
+            background-color: #8acdc6;
+            margin: 30px 0 45px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: normal;
+            color: #205f6e;
+            margin-top: 40px;
+            margin-bottom: 18px;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        /* NUMBERED TAKEAWAY SECTIONS */
+
+        .takeaway-section {
+            display: grid;
+            grid-template-columns: 75px 1fr;
+            gap: 25px;
+            padding: 35px 0;
+            border-bottom: 1px solid #dce9e9;
+        }
+
+        .takeaway-number {
+            color: #205f6e;
+            font-size: 46px;
+            font-weight: normal;
+            line-height: 1.2;
+        }
+
+        .takeaway-text h2 {
+            margin-top: 5px;
+            margin-bottom: 18px;
+        }
+
+        .takeaway-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* INTERVIEW SECTION */
+
+        .interview-box {
+            background-color: #f1f7f7;
+            border-left: 5px solid #205f6e;
+            padding: 28px 32px;
+            margin: 45px 0;
+        }
+
+        .interview-label {
+            color: #205f6e;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .interview-question {
+            font-size: 21px;
+            font-style: italic;
+            line-height: 1.6;
+            margin: 0 0 20px;
+        }
+
+        audio {
+            display: block;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        /* INTERVIEW TRANSCRIPT */
+
+        .transcript {
+            border-top: 1px solid #8acdc6;
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+
+        .transcript summary {
+            cursor: pointer;
+            color: #205f6e;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .transcript p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        /* FINAL REFLECTIONS */
+
+        .final-reflections {
+            margin-top: 45px;
+        }
+
+        /* PREVIOUS AND NEXT PAGE */
+
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 2px solid #205f6e;
+            padding-top: 25px;
+            margin-top: 60px;
+        }
+
+        .page-navigation a {
+            color: #205f6e;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 12px 18px;
+        }
+
+        .page-navigation a:hover {
+            background-color: #8acdc6;
+        }
+
+        footer {
+            border-top: 2px solid #205f6e;
+            min-height: 40px;
+        }
+
+        /* MOBILE AND TABLET DESIGN */
+
+        @media (max-width: 1050px) {
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 15px;
+            }
+
+            nav a,
+            .dropdown-button {
+                font-size: 17px;
+                padding: 10px 15px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .takeaways-content {
+                padding: 40px 15px;
+            }
+
+            .page-label {
+                font-size: 15px;
+                letter-spacing: 3px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            .takeaway-section {
+                grid-template-columns: 45px 1fr;
+                gap: 15px;
+                padding: 25px 0;
+            }
+
+            .takeaway-number {
+                font-size: 32px;
+            }
+
+            .interview-box {
+                padding: 20px;
+            }
+
+            .interview-question {
+                font-size: 19px;
+            }
+
+            .interview-label {
+                font-size: 12px;
+            }
+
+            .page-navigation a {
+                font-size: 16px;
+                padding: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION BAR -->
+
+        <header>
+
+            <nav aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+
+                <details class="dropdown">
+
+                    <summary class="dropdown-button">
+                        Chapters
+                    </summary>
+
+                    <div class="dropdown-content">
+
+                        <a href="chapter1.html">Chapter 1</a>
+                        <a href="chapter2.html">Chapter 2</a>
+                        <a href="chapter3.html">Chapter 3</a>
+                        <a href="chapter4.html">Chapter 4</a>
+                        <a href="chapter5.html">Chapter 5</a>
+                        <a href="chapter6.html">Chapter 6</a>
+
+                    </div>
+
+                </details>
+
+                <a href="audience.html">Audience</a>
+
+                <a href="takeaways.html"
+                   class="active"
+                   aria-current="page">
+                    Takeaways
+                </a>
+
+                <a href="authors.html">Authors</a>
+                <a href="references.html">References</a>
+
+            </nav>
+
+        </header>
+
+        <!-- MAIN TAKEAWAYS CONTENT -->
+
+        <main class="takeaways-content">
+
+            <div class="page-label">
+                KEY TAKEAWAYS
+            </div>
+
+            <h1>Beyond Writing in Teams</h1>
+
+            <div class="page-information">
+                Critical reflections and pedagogical implications
+            </div>
+
+            <div class="accent-line"></div>
+
+            <!-- INTRODUCTORY SECTION -->
+
+            <section>
+
+                <p>
+                    [Insert your introductory synthesis of
+                    <em>Writing to Learn in Teams:
+                    A Collaborative Writing Playbook
+                    for Students Across the Curriculum.</em>]
+                </p>
+
+                <p>
+                    [Introduce the central themes that
+                    emerged throughout your reading
+                    of the six chapters and your
+                    conversation with Moses and Tham.]
+                </p>
+
+            </section>
+
+            <!-- TAKEAWAY 1 -->
+
+            <section class="takeaway-section">
+
+                <div class="takeaway-number">
+                    01
+                </div>
+
+                <div class="takeaway-text">
+
+                    <h2>
+                        Collaboration as a Learning Practice
+                    </h2>
+
+                    <p>
+                        [Discuss collaborative writing
+                        as a learning practice rather
+                        than simply a method of completing
+                        writing assignments.]
+                    </p>
+
+                    <p>
+                        [Connect this takeaway to the
+                        authors' discussion of individual
+                        learning, collective knowledge,
+                        and collaborative writing throughout
+                        the book.]
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- TAKEAWAY 2 -->
+
+            <section class="takeaway-section">
+
+                <div class="takeaway-number">
+                    02
+                </div>
+
+                <div class="takeaway-text">
+
+                    <h2>
+                        Intentional Design and Structure
+                    </h2>
+
+                    <p>
+                        [Discuss the importance of
+                        intentionally designing collaborative
+                        writing assignments, writing roles,
+                        peer review activities, and
+                        structured learning experiences.]
+                    </p>
+
+                    <p>
+                        [Examine how instructors might
+                        move beyond traditional group
+                        assignments toward more meaningful
+                        collaborative writing practices.]
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- TAKEAWAY 3 -->
+
+            <section class="takeaway-section">
+
+                <div class="takeaway-number">
+                    03
+                </div>
+
+                <div class="takeaway-text">
+
+                    <h2>
+                        Empathy, Trust, and Shared Responsibility
+                    </h2>
+
+                    <p>
+                        [Discuss the relationship between
+                        empathy, trust, communication,
+                        accountability, and successful
+                        collaborative writing experiences.]
+                    </p>
+
+                    <p>
+                        [Consider how human-centered
+                        approaches to collaborative writing
+                        can contribute to more inclusive
+                        and supportive learning environments.]
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- TAKEAWAY 4 -->
+
+            <section class="takeaway-section">
+
+                <div class="takeaway-number">
+                    04
+                </div>
+
+                <div class="takeaway-text">
+
+                    <h2>
+                        Transferability Across Writing Contexts
+                    </h2>
+
+                    <p>
+                        [Discuss the potential for
+                        transferring collaborative writing
+                        skills across academic disciplines,
+                        writing courses, and professional
+                        communication environments.]
+                    </p>
+
+                    <p>
+                        [Examine how the book contributes
+                        to broader conversations about
+                        writing pedagogy, interdisciplinary
+                        learning, and professional preparation.]
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- INTERVIEW QUESTION 9 -->
+
+            <section class="interview-box">
+
+                <div class="interview-label">
+                    IN CONVERSATION WITH MOSES AND THAM
+                </div>
+
+                <div class="question-number">
+                    Interview Question 9
+                </div>
+
+                <p class="interview-question">
+                    What do you hope readers ultimately
+                    take away from Writing to Learn in Teams?
+                </p>
+
+                <audio controls
+                       preload="none"
+                       aria-label="Interview question 9 recording">
+
+                    <source src="audio/question9.mp3"
+                            type="audio/mpeg">
+
+                    Your browser does not support audio playback.
+
+                </audio>
+
+                <details class="transcript">
+
+                    <summary>Read interview transcript</summary>
+
+                    <p>
+                        [Insert the authors' response to
+                        Interview Question 9 here.]
+                    </p>
+
+                </details>
+
+            </section>
+
+            <!-- STRENGTHS AND LIMITATIONS -->
+
+            <section>
+
+                <h2>Strengths and Limitations</h2>
+
+                <p>
+                    [Provide an overall critical assessment
+                    of the book's strengths, including
+                    its organization, accessibility,
+                    pedagogical framework, and practical
+                    applications.]
+                </p>
+
+                <p>
+                    [Discuss potential limitations,
+                    gaps, or areas that could benefit
+                    from further consideration.]
+                </p>
+
+                <p>
+                    [Consider how these strengths and
+                    limitations might influence the
+                    implementation of the book's
+                    strategies in different educational
+                    environments.]
+                </p>
+
+            </section>
+
+            <!-- PEDAGOGICAL IMPLICATIONS -->
+
+            <section>
+
+                <h2>Pedagogical Implications</h2>
+
+                <p>
+                    [Discuss the book's contributions
+                    to writing pedagogy, technical
+                    and professional communication,
+                    and Writing Across the Curriculum.]
+                </p>
+
+                <p>
+                    [Reflect on how the book might
+                    inform your own teaching practices,
+                    assignment design, peer review
+                    activities, and approaches to
+                    collaborative learning.]
+                </p>
+
+                <p>
+                    [Consider the applicability of
+                    the authors' framework to
+                    face-to-face, hybrid, and online
+                    writing instruction.]
+                </p>
+
+            </section>
+
+            <!-- FINAL REFLECTIONS -->
+
+            <section class="final-reflections">
+
+                <h2>Final Reflections</h2>
+
+                <p>
+                    [Provide your concluding assessment
+                    of the book and its contributions
+                    to conversations surrounding
+                    collaborative writing and learning.]
+                </p>
+
+                <p>
+                    [Reflect on how your conversation
+                    with Moses and Tham expanded,
+                    complicated, or reinforced your
+                    understanding of the book.]
+                </p>
+
+                <p>
+                    [Conclude with your overall
+                    recommendation and the significance
+                    of the book for students, educators,
+                    and writing scholars.]
+                </p>
+
+            </section>
+
+            <!-- PREVIOUS AND NEXT PAGE -->
+
+            <div class="page-navigation">
+
+                <a href="audience.html">
+                    &larr; Audience
+                </a>
+
+                <a href="authors.html">
+                    Authors &rarr;
+                </a>
+
+            </div>
+
+        </main>
+
+        <footer></footer>
+
+    </div>
+
+</body>
+</html>
