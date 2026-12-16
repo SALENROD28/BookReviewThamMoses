@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Authors & Contributors | Writing to Learn in Teams</title>
+
+    <style>
+
+        /* GENERAL PAGE DESIGN */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #ffffff;
+            color: #222222;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .container {
+            max-width: 1500px;
+            width: 94%;
+            margin: 0 auto;
+        }
+
+        /* NAVIGATION BAR */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 25px 35px 15px;
+            border-bottom: 2px solid #205f6e;
+        }
+
+        nav a,
+        .dropdown-button {
+            display: block;
+            padding: 13px 25px;
+            color: #222222;
+            text-decoration: none;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        nav a:hover,
+        .dropdown-button:hover {
+            background-color: #8acdc6;
+        }
+
+        nav a.active {
+            background-color: #205f6e;
+            color: #ffffff;
+        }
+
+        /* CHAPTER DROPDOWN */
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-button {
+            cursor: pointer;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .dropdown-button::-webkit-details-marker {
+            display: none;
+        }
+
+        .dropdown-button::after {
+            content: " ▾";
+            margin-left: 8px;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 185px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .dropdown-content a {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 19px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        a:focus-visible,
+        summary:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #205f6e;
+            outline-offset: 4px;
+        }
+
+        /* MAIN CONTRIBUTORS CONTENT */
+
+        .authors-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 55px 30px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-label {
+            color: #205f6e;
+            font-size: 17px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: normal;
+            line-height: 1.2;
+            margin: 0 0 18px;
+        }
+
+        .page-information {
+            font-size: 20px;
+            color: #555555;
+            line-height: 1.6;
+        }
+
+        .accent-line {
+            width: 100px;
+            height: 4px;
+            background-color: #8acdc6;
+            margin: 25px auto 35px;
+        }
+
+        /* CONTRIBUTOR PROFILE GRID */
+
+        .contributors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contributor-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dce9e9;
+            background-color: #ffffff;
+            cursor: pointer;
+            font-family: Georgia, "Times New Roman", serif;
+            transition: background-color 0.2s,
+                        border-color 0.2s,
+                        box-shadow 0.2s;
+        }
+
+        .contributor-card:hover {
+            background-color: #f1f7f7;
+            border-color: #8acdc6;
+            box-shadow: 0 4px 10px rgba(32, 95, 110, 0.08);
+        }
+
+        .contributor-card.active {
+            border-color: #205f6e;
+            background-color: #f1f7f7;
+        }
+
+        /* CONTRIBUTOR PHOTOGRAPHS */
+
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background-color: #e8eeee;
+            overflow: hidden;
+        }
+
+        .contributor-photo {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            z-index: 1;
+        }
+
+        /* PLACEHOLDER BEFORE PHOTOS ARE UPLOADED */
+
+        .photo-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9dbbbc;
+        }
+
+        .photo-placeholder svg {
+            width: 65px;
+            height: 65px;
+        }
+
+        /* CONTRIBUTOR NAMES AND ROLES */
+
+        .contributor-name {
+            display: block;
+            color: #205f6e;
+            font-size: 23px;
+            font-weight: normal;
+            line-height: 1.3;
+            margin: 18px 0 10px;
+        }
+
+        .contributor-role {
+            display: block;
+            color: #555555;
+            font-size: 17px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        /* BIOGRAPHY DISPLAY PANEL */
+
+        .profile-panel {
+            background-color: #f1f7f7;
+            border-left: 5px solid #205f6e;
+            padding: 35px 40px;
+            margin-bottom: 45px;
+        }
+
+        .profile-panel[hidden] {
+            display: none;
+        }
+
+        .profile-panel h2 {
+            font-size: 34px;
+            font-weight: normal;
+            color: #205f6e;
+            margin: 0 0 15px;
+        }
+
+        .profile-affiliation {
+            font-size: 19px;
+            color: #555555;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .profile-panel h3 {
+            font-size: 25px;
+            font-weight: normal;
+            color: #205f6e;
+            margin-top: 30px;
+            margin-bottom: 18px;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        /* PROFILE LINKS */
+
+        .profile-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #8acdc6;
+        }
+
+        .profile-links a {
+            color: #205f6e;
+            font-size: 18px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .profile-links a:hover {
+            color: #222222;
+        }
+
+        /* PREVIOUS AND NEXT PAGE */
+
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 2px solid #205f6e;
+            padding-top: 25px;
+            margin-top: 60px;
+        }
+
+        .page-navigation a {
+            color: #205f6e;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 12px 18px;
+        }
+
+        .page-navigation a:hover {
+            background-color: #8acdc6;
+        }
+
+        footer {
+            border-top: 2px solid #205f6e;
+            min-height: 40px;
+        }
+
+        /* TABLET DESIGN */
+
+        @media (max-width: 1050px) {
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 15px;
+            }
+
+            nav a,
+            .dropdown-button {
+                font-size: 17px;
+                padding: 10px 15px;
+            }
+
+            .contributors-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            .contributor-name {
+                font-size: 22px;
+            }
+        }
+
+        /* MOBILE DESIGN */
+
+        @media (max-width: 700px) {
+
+            .authors-content {
+                padding: 40px 15px;
+            }
+
+            .page-label {
+                font-size: 13px;
+                letter-spacing: 3px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .page-information {
+                font-size: 18px;
+            }
+
+            .contributors-grid {
+                gap: 12px;
+            }
+
+            .contributor-card {
+                padding: 8px;
+            }
+
+            .contributor-name {
+                font-size: 19px;
+            }
+
+            .contributor-role {
+                font-size: 15px;
+            }
+
+            .profile-panel {
+                padding: 25px 20px;
+            }
+
+            .profile-panel h2 {
+                font-size: 28px;
+            }
+
+            .profile-panel h3 {
+                font-size: 23px;
+            }
+
+            .profile-affiliation {
+                font-size: 17px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            .profile-links a {
+                font-size: 16px;
+            }
+
+            .page-navigation a {
+                font-size: 16px;
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .contributors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contributor-card {
+                max-width: 280px;
+                margin: 0 auto;
+            }
+        }
+
+        /* KEEP PROFILES READABLE WITHOUT JAVASCRIPT */
+
+        .no-script-message {
+            color: #555555;
+            font-style: italic;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION BAR -->
+
+        <header>
+
+            <nav aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+
+                <details class="dropdown">
+
+                    <summary class="dropdown-button">
+                        Chapters
+                    </summary>
+
+                    <div class="dropdown-content">
+
+                        <a href="chapter1.html">Chapter 1</a>
+                        <a href="chapter2.html">Chapter 2</a>
+                        <a href="chapter3.html">Chapter 3</a>
+                        <a href="chapter4.html">Chapter 4</a>
+                        <a href="chapter5.html">Chapter 5</a>
+                        <a href="chapter6.html">Chapter 6</a>
+
+                    </div>
+
+                </details>
+
+                <a href="audience.html">Audience</a>
+                <a href="takeaways.html">Takeaways</a>
+
+                <a href="authors.html"
+                   class="active"
+                   aria-current="page">
+                    Contributors
+                </a>
+
+                <a href="references.html">References</a>
+
+            </nav>
+
+        </header>
+
+        <!-- MAIN CONTRIBUTORS CONTENT -->
+
+        <main class="authors-content">
+
+            <div class="page-heading">
+
+                <div class="page-label">
+                    AUTHORS &amp; CONTRIBUTORS
+                </div>
+
+                <h1>The People Behind the Conversation</h1>
+
+                <div class="page-information">
+                    Select a contributor to explore their background.
+                </div>
+
+                <div class="accent-line"></div>
+
+            </div>
+
+            <!-- CLICKABLE CONTRIBUTOR PHOTOGRAPHS -->
+
+            <div class="contributors-grid"
+                 role="group"
+                 aria-label="Select a contributor">
+
+                <!-- JOE MOSES -->
+
+                <button type="button"
+                        class="contributor-card active"
+                        data-profile="moses"
+                        aria-controls="moses"
+                        aria-pressed="true">
+
+                    <span class="photo-frame">
+
+                        <span class="photo-placeholder"
+                              aria-hidden="true">
+
+                            <svg viewBox="0 0 64 64"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="3">
+
+                                <circle cx="32" cy="20" r="10"/>
+
+                                <path d="M12 53
+                                         C12 29, 52 29, 52 53"/>
+
+                            </svg>
+
+                        </span>
+
+                        <img src="images/joe-moses.jpg"
+                             alt="Portrait of Joe Moses"
+                             class="contributor-photo"
+                             onerror="this.style.display='none'">
+
+                    </span>
+
+                    <span class="contributor-name">
+                        Joe Moses
+                    </span>
+
+                    <span class="contributor-role">
+                        Book Co-Author
+                    </span>
+
+                </button>
+
+                <!-- JASON THAM -->
+
+                <button type="button"
+                        class="contributor-card"
+                        data-profile="tham"
+                        aria-controls="tham"
+                        aria-pressed="false">
+
+                    <span class="photo-frame">
+
+                        <span class="photo-placeholder"
+                              aria-hidden="true">
+
+                            <svg viewBox="0 0 64 64"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="3">
+
+                                <circle cx="32" cy="20" r="10"/>
+
+                                <path d="M12 53
+                                         C12 29, 52 29, 52 53"/>
+
+                            </svg>
+
+                        </span>
+
+                        <img src="images/jason-tham.jpg"
+                             alt="Portrait of Jason Tham"
+                             class="contributor-photo"
+                             onerror="this.style.display='none'">
+
+                    </span>
+
+                    <span class="contributor-name">
+                        Jason Tham
+                    </span>
+
+                    <span class="contributor-role">
+                        Book Co-Author
+                    </span>
+
+                </button>
+
+                <!-- MEGHALEE DAS -->
+
+                <button type="button"
+                        class="contributor-card"
+                        data-profile="das"
+                        aria-controls="das"
+                        aria-pressed="false">
+
+                    <span class="photo-frame">
+
+                        <span class="photo-placeholder"
+                              aria-hidden="true">
+
+                            <svg viewBox="0 0 64 64"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="3">
+
+                                <circle cx="32" cy="20" r="10"/>
+
+                                <path d="M12 53
+                                         C12 29, 52 29, 52 53"/>
+
+                            </svg>
+
+                        </span>
+
+                        <img src="images/meghalee-das.jpg"
+                             alt="Portrait of Meghalee Das"
+                             class="contributor-photo"
+                             onerror="this.style.display='none'">
+
+                    </span>
+
+                    <span class="contributor-name">
+                        Meghalee Das
+                    </span>
+
+                    <span class="contributor-role">
+                        Interview Contributor
+                    </span>
+
+                </button>
+
+                <!-- DAVID ORNELAS -->
+
+                <button type="button"
+                        class="contributor-card"
+                        data-profile="ornelas"
+                        aria-controls="ornelas"
+                        aria-pressed="false">
+
+                    <span class="photo-frame">
+
+                        <span class="photo-placeholder"
+                              aria-hidden="true">
+
+                            <svg viewBox="0 0 64 64"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="3">
+
+                                <circle cx="32" cy="20" r="10"/>
+
+                                <path d="M12 53
+                                         C12 29, 52 29, 52 53"/>
+
+                            </svg>
+
+                        </span>
+
+                        <img src="images/david-ornelas.jpg"
+                             alt="Portrait of David Ornelas"
+                             class="contributor-photo"
+                             onerror="this.style.display='none'">
+
+                    </span>
+
+                    <span class="contributor-name">
+                        David Ornelas
+                    </span>
+
+                    <span class="contributor-role">
+                        Reviewer &amp; Interviewer
+                    </span>
+
+                </button>
+
+            </div>
+
+            <noscript>
+
+                <p class="no-script-message">
+                    JavaScript is disabled. All contributor
+                    biographies are displayed below.
+                </p>
+
+            </noscript>
+
+            <!-- BIOGRAPHY DISPLAY AREA -->
+
+            <div id="profile-display" aria-live="polite">
+
+                <!-- JOE MOSES BIOGRAPHY -->
+
+                <section id="moses"
+                         class="profile-panel"
+                         aria-labelledby="moses-heading">
+
+                    <h2 id="moses-heading">Dr. Joe Moses</h2>
+
+                    <div class="profile-affiliation">
+                        [Academic position and institutional affiliation]
+                    </div>
+
+                    <p>
+                        [Insert Dr. Joe Moses's academic
+                        biography here.]
+                    </p>
+
+                    <p>
+                        [Discuss his academic background,
+                        teaching experience, and contributions
+                        to collaborative writing pedagogy.]
+                    </p>
+
+                    <h3>Research and Scholarly Contributions</h3>
+
+                    <p>
+                        [Discuss his research interests,
+                        scholarly publications, and
+                        contributions to writing studies.]
+                    </p>
+
+                    <p>
+                        [Discuss his role as co-author of
+                        <em>Writing to Learn in Teams:
+                        A Collaborative Writing Playbook
+                        for Students Across the Curriculum.</em>]
+                    </p>
+
+                    <!-- Add verified profile and publication
+                         links here when available. -->
+
+                </section>
+
+                <!-- JASON THAM BIOGRAPHY -->
+
+                <section id="tham"
+                         class="profile-panel"
+                         aria-labelledby="tham-heading">
+
+                    <h2 id="tham-heading">Dr. Jason Tham</h2>
+
+                    <div class="profile-affiliation">
+                        [Academic position and institutional affiliation]
+                    </div>
+
+                    <p>
+                        [Insert Dr. Jason Tham's academic
+                        biography here.]
+                    </p>
+
+                    <p>
+                        [Discuss his academic background,
+                        teaching experience, and contributions
+                        to technical communication and rhetoric.]
+                    </p>
+
+                    <h3>Research and Scholarly Contributions</h3>
+
+                    <p>
+                        [Discuss his research interests,
+                        scholarly publications, and
+                        contributions to technical and
+                        professional communication,
+                        design thinking, and writing pedagogy.]
+                    </p>
+
+                    <p>
+                        [Discuss his role as co-author of
+                        <em>Writing to Learn in Teams</em>
+                        and his contributions to collaborative
+                        writing scholarship.]
+                    </p>
+
+                    <!-- Add verified profile and publication
+                         links here when available. -->
+
+                </section>
+
+                <!-- MEGHALEE DAS BIOGRAPHY -->
+
+                <section id="das"
+                         class="profile-panel"
+                         aria-labelledby="das-heading">
+
+                    <h2 id="das-heading">Dr. Meghalee Das</h2>
+
+                    <div class="profile-affiliation">
+                        [Academic position and institutional affiliation]
+                    </div>
+
+                    <p>
+                        [Insert Dr. Meghalee Das's academic
+                        biography here.]
+                    </p>
+
+                    <p>
+                        [Discuss her academic background,
+                        teaching experience, and scholarly
+                        contributions.]
+                    </p>
+
+                    <h3>Research and Scholarly Contributions</h3>
+
+                    <p>
+                        [Discuss her research interests,
+                        publications, and contributions
+                        to collaborative writing and
+                        technical communication scholarship.]
+                    </p>
+
+                    <h3>Contribution to the Interview</h3>
+
+                    <p>
+                        [Discuss Dr. Das's participation
+                        in the interview and how her
+                        perspectives contribute to the
+                        broader conversation surrounding
+                        collaborative writing.]
+                    </p>
+
+                    <!-- Add verified profile and publication
+                         links here when available. -->
+
+                </section>
+
+                <!-- DAVID ORNELAS BIOGRAPHY -->
+
+                <section id="ornelas"
+                         class="profile-panel"
+                         aria-labelledby="ornelas-heading">
+
+                    <h2 id="ornelas-heading">David Ornelas</h2>
+
+                    <div class="profile-affiliation">
+                        PhD Student in Technical Communication
+                        and Rhetoric | Texas Tech University
+                    </div>
+
+                    <p>
+                        [Insert your academic biography here,
+                        including your educational background,
+                        doctoral studies, and teaching experience.]
+                    </p>
+
+                    <p>
+                        [Discuss your scholarly background
+                        in rhetoric, writing studies,
+                        and technical and professional
+                        communication.]
+                    </p>
+
+                    <h3>Research Interests and Scholarly Contributions</h3>
+
+                    <p>
+                        [Discuss your research interests,
+                        scholarly publications, and
+                        contributions to writing pedagogy,
+                        digital rhetorics, and technical
+                        communication.]
+                    </p>
+
+                    <h3>Role in the Webtext</h3>
+
+                    <p>
+                        [Discuss your role as the reviewer,
+                        interviewer, and developer of this
+                        webtext. Explain your interest in
+                        collaborative writing and your
+                        motivation for interviewing
+                        Dr. Moses, Dr. Tham, and Dr. Das.]
+                    </p>
+
+                    <!-- Add your personal website, CV,
+                         and publication links here. -->
+
+                </section>
+
+            </div>
+
+            <!-- PREVIOUS AND NEXT PAGE -->
+
+            <div class="page-navigation">
+
+                <a href="takeaways.html">
+                    &larr; Takeaways
+                </a>
+
+                <a href="references.html">
+                    References &rarr;
+                </a>
+
+            </div>
+
+        </main>
+
+        <footer></footer>
+
+    </div>
+
+    <!-- INTERACTIVE CONTRIBUTOR PROFILES -->
+
+    <script>
+
+        const contributorCards =
+            document.querySelectorAll('.contributor-card');
+
+        const profilePanels =
+            document.querySelectorAll('.profile-panel');
+
+        function showProfile(profileId) {
+
+            contributorCards.forEach(function(card) {
+
+                const isSelected =
+                    card.dataset.profile === profileId;
+
+                card.classList.toggle('active', isSelected);
+
+                card.setAttribute(
+                    'aria-pressed',
+                    String(isSelected)
+                );
+
+            });
+
+            profilePanels.forEach(function(panel) {
+
+                panel.hidden = panel.id !== profileId;
+
+            });
+
+        }
+
+        contributorCards.forEach(function(card) {
+
+            card.addEventListener('click', function() {
+
+                showProfile(card.dataset.profile);
+
+            });
+
+        });
+
+        // Display Joe Moses by default.
+
+        showProfile('moses');
+
+    </script>
+
+</body>
+</html>
