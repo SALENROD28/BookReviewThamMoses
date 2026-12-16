@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Audience | Writing to Learn in Teams</title>
+
+    <style>
+
+        /* GENERAL PAGE DESIGN */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #ffffff;
+            color: #222222;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .container {
+            max-width: 1500px;
+            width: 94%;
+            margin: 0 auto;
+        }
+
+        /* NAVIGATION BAR */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 25px 35px 15px;
+            border-bottom: 2px solid #205f6e;
+        }
+
+        nav a,
+        .dropdown-button {
+            display: block;
+            padding: 13px 25px;
+            color: #222222;
+            text-decoration: none;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        nav a:hover,
+        .dropdown-button:hover {
+            background-color: #8acdc6;
+        }
+
+        nav a.active {
+            background-color: #205f6e;
+            color: #ffffff;
+        }
+
+        /* CHAPTER DROPDOWN */
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-button {
+            cursor: pointer;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .dropdown-button::-webkit-details-marker {
+            display: none;
+        }
+
+        .dropdown-button::after {
+            content: " ▾";
+            margin-left: 8px;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 185px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .dropdown-content a {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 19px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #205f6e;
+            outline-offset: 3px;
+        }
+
+        /* MAIN AUDIENCE CONTENT */
+
+        .audience-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 65px 30px;
+        }
+
+        .page-label {
+            color: #205f6e;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 4vw, 54px);
+            font-weight: normal;
+            line-height: 1.2;
+            margin: 0 0 20px;
+        }
+
+        .page-information {
+            font-size: 18px;
+            color: #555555;
+            font-style: italic;
+        }
+
+        .accent-line {
+            width: 100px;
+            height: 4px;
+            background-color: #8acdc6;
+            margin: 30px 0 45px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: normal;
+            color: #205f6e;
+            margin-top: 40px;
+            margin-bottom: 18px;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        /* INDIVIDUAL AUDIENCE SECTIONS */
+
+        .audience-section {
+            border-left: 4px solid #205f6e;
+            padding: 5px 0 5px 28px;
+            margin: 40px 0;
+        }
+
+        .audience-section h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .audience-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid #dce9e9;
+            margin: 35px 0;
+        }
+
+        /* CONCLUDING SECTION */
+
+        .reader-considerations {
+            margin-top: 50px;
+        }
+
+        /* PREVIOUS AND NEXT PAGE */
+
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 2px solid #205f6e;
+            padding-top: 25px;
+            margin-top: 60px;
+        }
+
+        .page-navigation a {
+            color: #205f6e;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 12px 18px;
+        }
+
+        .page-navigation a:hover {
+            background-color: #8acdc6;
+        }
+
+        footer {
+            border-top: 2px solid #205f6e;
+            min-height: 40px;
+        }
+
+        /* MOBILE AND TABLET DESIGN */
+
+        @media (max-width: 1050px) {
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 15px;
+            }
+
+            nav a,
+            .dropdown-button {
+                font-size: 17px;
+                padding: 10px 15px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .audience-content {
+                padding: 40px 15px;
+            }
+
+            .page-label {
+                font-size: 15px;
+                letter-spacing: 3px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            .audience-section {
+                padding-left: 18px;
+                margin: 30px 0;
+            }
+
+            .page-navigation a {
+                font-size: 16px;
+                padding: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION BAR -->
+
+        <header>
+
+            <nav aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+
+                <details class="dropdown">
+
+                    <summary class="dropdown-button">
+                        Chapters
+                    </summary>
+
+                    <div class="dropdown-content">
+
+                        <a href="chapter1.html">Chapter 1</a>
+                        <a href="chapter2.html">Chapter 2</a>
+                        <a href="chapter3.html">Chapter 3</a>
+                        <a href="chapter4.html">Chapter 4</a>
+                        <a href="chapter5.html">Chapter 5</a>
+                        <a href="chapter6.html">Chapter 6</a>
+
+                    </div>
+
+                </details>
+
+                <a href="audience.html"
+                   class="active"
+                   aria-current="page">
+                    Audience
+                </a>
+
+                <a href="takeaways.html">Takeaways</a>
+                <a href="authors.html">Authors</a>
+                <a href="references.html">References</a>
+
+            </nav>
+
+        </header>
+
+        <!-- MAIN AUDIENCE CONTENT -->
+
+        <main class="audience-content">
+
+            <div class="page-label">
+                INTENDED AUDIENCE
+            </div>
+
+            <h1>Who Is This Book For?</h1>
+
+            <div class="page-information">
+                Exploring the relevance of
+                Writing to Learn in Teams
+            </div>
+
+            <div class="accent-line"></div>
+
+            <!-- INTRODUCTORY SECTION -->
+
+            <section>
+
+                <p>
+                    [Insert your introductory discussion
+                    of the intended audience for
+                    <em>Writing to Learn in Teams:
+                    A Collaborative Writing Playbook
+                    for Students Across the Curriculum.</em>]
+                </p>
+
+                <p>
+                    [Discuss the book's potential relevance
+                    to different academic communities,
+                    writing instructors, students,
+                    and educational programs.]
+                </p>
+
+            </section>
+
+            <!-- AUDIENCE 1: STUDENTS -->
+
+            <section class="audience-section">
+
+                <h2>Students Across the Curriculum</h2>
+
+                <p>
+                    [Discuss how undergraduate and graduate
+                    students may benefit from the book's
+                    approach to collaborative writing,
+                    teamwork, communication, and peer review.]
+                </p>
+
+                <p>
+                    [Examine the book's accessibility
+                    to students with different levels
+                    of writing experience and familiarity
+                    with collaborative learning.]
+                </p>
+
+                <p>
+                    [Consider how students might apply
+                    the book's strategies to writing
+                    assignments, group projects, and
+                    other academic experiences.]
+                </p>
+
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- AUDIENCE 2: WRITING INSTRUCTORS -->
+
+            <section class="audience-section">
+
+                <h2>Writing Instructors and Educators</h2>
+
+                <p>
+                    [Discuss the book's relevance to
+                    first-year writing instructors,
+                    composition instructors, and
+                    educators who incorporate
+                    collaborative writing into their courses.]
+                </p>
+
+                <p>
+                    [Examine how instructors might use
+                    the book to develop writing assignments,
+                    peer review activities, and structured
+                    collaborative learning experiences.]
+                </p>
+
+                <p>
+                    [Reflect on the potential applications
+                    of the book within face-to-face,
+                    hybrid, and online writing instruction.]
+                </p>
+
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- AUDIENCE 3: TECHNICAL COMMUNICATION -->
+
+            <section class="audience-section">
+
+                <h2>
+                    Technical and Professional Communication
+                </h2>
+
+                <p>
+                    [Discuss the relevance of the book
+                    to technical and professional
+                    communication students, instructors,
+                    and scholars.]
+                </p>
+
+                <p>
+                    [Examine the relationship between
+                    collaborative writing, human-centered
+                    design, audience awareness, project
+                    management, and professional
+                    communication practices.]
+                </p>
+
+                <p>
+                    [Consider how the book's strategies
+                    might prepare students for collaborative
+                    writing experiences in professional
+                    and workplace environments.]
+                </p>
+
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- AUDIENCE 4: WRITING ACROSS THE CURRICULUM -->
+
+            <section class="audience-section">
+
+                <h2>Writing Across the Curriculum</h2>
+
+                <p>
+                    [Discuss the book's potential
+                    contributions to Writing Across
+                    the Curriculum (WAC) and Writing
+                    in the Disciplines (WID).]
+                </p>
+
+                <p>
+                    [Examine how instructors outside
+                    of traditional writing courses
+                    might adapt the book's collaborative
+                    writing strategies to their own
+                    disciplines.]
+                </p>
+
+                <p>
+                    [Consider the book's relevance
+                    to interdisciplinary learning
+                    and the development of transferable
+                    collaborative writing skills.]
+                </p>
+
+            </section>
+
+            <!-- CONCLUDING SECTION -->
+
+            <section class="reader-considerations">
+
+                <h2>Considerations for Potential Readers</h2>
+
+                <p>
+                    [Provide your critical assessment
+                    of the book's accessibility,
+                    organization, and usefulness
+                    for its intended audience.]
+                </p>
+
+                <p>
+                    [Discuss any limitations or
+                    considerations that potential
+                    readers and instructors should
+                    be aware of when implementing
+                    the book's strategies.]
+                </p>
+
+                <p>
+                    [Conclude by identifying which
+                    audiences may benefit most from
+                    the book and why.]
+                </p>
+
+            </section>
+
+            <!-- PREVIOUS AND NEXT PAGE -->
+
+            <div class="page-navigation">
+
+                <a href="chapter6.html">
+                    &larr; Chapter 6
+                </a>
+
+                <a href="takeaways.html">
+                    Takeaways &rarr;
+                </a>
+
+            </div>
+
+        </main>
+
+        <footer></footer>
+
+    </div>
+
+</body>
+</html>
