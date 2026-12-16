@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Writing to Learn in Teams | Book Review</title>
+
+    <style>
+
+        /* GENERAL PAGE DESIGN */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #ffffff;
+            color: #222222;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .container {
+            max-width: 1500px;
+            width: 94%;
+            margin: 0 auto;
+        }
+
+        /* NAVIGATION BAR */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 25px 35px 15px;
+            border-bottom: 2px solid #006b6b;
+        }
+
+        nav a,
+        .dropdown-button {
+            display: block;
+            padding: 13px 25px;
+            color: #222222;
+            text-decoration: none;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        nav a:hover,
+        .dropdown-button:hover {
+            background-color: #b5deda;
+        }
+
+        nav a.active {
+            background-color: #006b6b;
+            color: #ffffff;
+        }
+
+        /* CHAPTER DROPDOWN MENU */
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-button {
+            cursor: pointer;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .dropdown-button::-webkit-details-marker {
+            display: none;
+        }
+
+        .dropdown-button::after {
+            content: " ▾";
+            margin-left: 8px;
+        }
+
+        .dropdown[open] .dropdown-button {
+            background-color: #b5deda;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 185px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .dropdown-content a {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 19px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #b5deda;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #006b6b;
+            outline-offset: 3px;
+        }
+
+        /* MAIN HOMEPAGE LAYOUT */
+
+        .home-content {
+            display: grid;
+            grid-template-columns: 36% 64%;
+            align-items: center;
+            min-height: 75vh;
+            padding: 90px 25px;
+        }
+
+        /* BOOK COVER */
+
+        .book-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+        }
+
+        .book-frame {
+            position: relative;
+            width: 300px;
+            max-width: 90%;
+            isolation: isolate;
+        }
+
+        .book-frame::before {
+            content: "";
+            position: absolute;
+            top: -30px;
+            left: -40px;
+            width: 55%;
+            height: 90%;
+            background-color: #287f78;
+            z-index: -1;
+        }
+
+        .book-frame::after {
+            content: "";
+            position: absolute;
+            bottom: -30px;
+            right: -35px;
+            width: 55%;
+            height: 32%;
+            background-color: #287f78;
+            z-index: -1;
+        }
+
+        .book-cover {
+            display: block;
+            width: 100%;
+            height: auto;
+            box-shadow: 5px 7px 18px rgba(0, 0, 0, 0.18);
+        }
+
+        /* BOOK REVIEW INFORMATION */
+
+        .review-section {
+            border-left: 2px solid #006b6b;
+            padding: 10px 20px 10px 40px;
+        }
+
+        .review-label {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 35px;
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 6px;
+            white-space: nowrap;
+        }
+
+        .review-label::after {
+            content: "";
+            height: 5px;
+            flex-grow: 1;
+            background-color: #b5deda;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: clamp(36px, 4.3vw, 66px);
+            font-weight: normal;
+            font-style: italic;
+            line-height: 1.15;
+        }
+
+        .subtitle {
+            margin: 0 0 25px;
+            font-size: 24px;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .authors {
+            margin: 0;
+            font-size: 28px;
+            font-weight: normal;
+        }
+
+        .accent-line {
+            width: 110px;
+            height: 4px;
+            background-color: #006b6b;
+            margin: 30px 0 25px;
+        }
+
+        .introduction {
+            margin: 0;
+            font-size: 21px;
+            line-height: 1.7;
+        }
+
+        /* BOTTOM BORDER */
+
+        footer {
+            border-top: 2px solid #006b6b;
+            min-height: 50px;
+        }
+
+        /* MOBILE AND TABLET DESIGN */
+
+        @media (max-width: 1050px) {
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 15px;
+            }
+
+            nav a,
+            .dropdown-button {
+                font-size: 17px;
+                padding: 10px 15px;
+            }
+
+            .home-content {
+                grid-template-columns: 38% 62%;
+                padding: 65px 10px;
+            }
+
+            .review-section {
+                padding-left: 25px;
+            }
+
+            .subtitle {
+                font-size: 20px;
+            }
+
+            .authors {
+                font-size: 24px;
+            }
+
+            .introduction {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .home-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                padding: 50px 15px;
+            }
+
+            .book-frame {
+                width: 220px;
+            }
+
+            .review-section {
+                border-left: none;
+                border-top: 2px solid #006b6b;
+                padding: 30px 5px 10px;
+            }
+
+            .review-label {
+                font-size: 15px;
+                letter-spacing: 4px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .subtitle {
+                font-size: 20px;
+            }
+
+            .authors {
+                font-size: 23px;
+            }
+
+            .introduction {
+                font-size: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION BAR -->
+
+        <header>
+
+            <nav aria-label="Main navigation">
+
+                <a href="index.html"
+                   class="active"
+                   aria-current="page">
+                    Home
+                </a>
+
+                <details class="dropdown">
+
+                    <summary class="dropdown-button">
+                        Chapters
+                    </summary>
+
+                    <div class="dropdown-content">
+
+                        <a href="chapter1.html">Chapter 1</a>
+                        <a href="chapter2.html">Chapter 2</a>
+                        <a href="chapter3.html">Chapter 3</a>
+                        <a href="chapter4.html">Chapter 4</a>
+                        <a href="chapter5.html">Chapter 5</a>
+                        <a href="chapter6.html">Chapter 6</a>
+
+                    </div>
+
+                </details>
+
+                <a href="audience.html">Audience</a>
+                <a href="takeaways.html">Takeaways</a>
+                <a href="authors.html">Authors</a>
+                <a href="references.html">References</a>
+
+            </nav>
+
+        </header>
+
+        <!-- MAIN HOMEPAGE CONTENT -->
+
+        <main class="home-content">
+
+            <!-- LEFT SIDE: BOOK COVER -->
+
+            <section class="book-section"
+                     aria-label="Book cover">
+
+                <div class="book-frame">
+
+                    <img
+                        src="images/book-cover.jpg"
+                        alt="Cover of Writing to Learn in Teams by Joe Moses and Jason Tham"
+                        class="book-cover">
+
+                </div>
+
+            </section>
+
+            <!-- RIGHT SIDE: BOOK INFORMATION -->
+
+            <section class="review-section">
+
+                <div class="review-label">
+                    BOOK REVIEW
+                </div>
+
+                <h1>Writing to Learn in Teams</h1>
+
+                <p class="subtitle">
+                    A Collaborative Writing Playbook
+                    for Students Across the Curriculum
+                </p>
+
+                <p class="authors">
+                    Joe Moses and Jason Tham
+                </p>
+
+                <div class="accent-line"></div>
+
+                <p class="introduction">
+                    This webtext offers a scholarly review
+                    of Joe Moses and Jason Tham's
+                    <em>Writing to Learn in Teams</em>,
+                    a practical and research-informed guide
+                    to collaborative writing. Through a
+                    chapter-by-chapter analysis, this review
+                    examines the book's key concepts,
+                    pedagogical strategies, and contributions
+                    to writing instruction across the
+                    curriculum. Incorporated throughout the
+                    webtext are excerpts from an interview
+                    conducted with Moses and Tham that
+                    expand upon the concepts and practices
+                    presented in their book.
+                </p>
+
+            </section>
+
+        </main>
+
+        <!-- BOTTOM BORDER -->
+
+        <footer></footer>
+
+    </div>
+
+</body>
+</html>
