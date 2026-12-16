@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>References | Writing to Learn in Teams</title>
+
+    <style>
+
+        /* GENERAL PAGE DESIGN */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #ffffff;
+            color: #222222;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .container {
+            max-width: 1500px;
+            width: 94%;
+            margin: 0 auto;
+        }
+
+        /* NAVIGATION BAR */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 25px 35px 15px;
+            border-bottom: 2px solid #205f6e;
+        }
+
+        nav a,
+        .dropdown-button {
+            display: block;
+            padding: 13px 25px;
+            color: #222222;
+            text-decoration: none;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        nav a:hover,
+        .dropdown-button:hover {
+            background-color: #8acdc6;
+        }
+
+        nav a.active {
+            background-color: #205f6e;
+            color: #ffffff;
+        }
+
+        /* CHAPTER DROPDOWN */
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-button {
+            cursor: pointer;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .dropdown-button::-webkit-details-marker {
+            display: none;
+        }
+
+        .dropdown-button::after {
+            content: " ▾";
+            margin-left: 8px;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 185px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+
+        .dropdown-content a {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 19px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #205f6e;
+            outline-offset: 4px;
+        }
+
+        /* MAIN REFERENCES CONTENT */
+
+        .references-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 65px 30px;
+        }
+
+        .page-label {
+            color: #205f6e;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 4vw, 54px);
+            font-weight: normal;
+            line-height: 1.2;
+            margin: 0 0 20px;
+        }
+
+        .page-information {
+            font-size: 18px;
+            color: #555555;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .accent-line {
+            width: 100px;
+            height: 4px;
+            background-color: #8acdc6;
+            margin: 30px 0 45px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: normal;
+            color: #205f6e;
+            margin-top: 40px;
+            margin-bottom: 22px;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        /* FEATURED BOOK CITATION */
+
+        .featured-reference {
+            background-color: #f1f7f7;
+            border-left: 5px solid #205f6e;
+            padding: 28px 32px;
+            margin: 25px 0 45px;
+        }
+
+        .featured-reference p {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .featured-reference p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* REFERENCES LIST AND HANGING INDENTS */
+
+        .reference-list {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0 45px;
+        }
+
+        .reference-list li {
+            font-size: 20px;
+            line-height: 1.8;
+            padding-left: 40px;
+            text-indent: -40px;
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        /* REFERENCE LINKS */
+
+        .references-content a {
+            color: #205f6e;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .references-content a:hover {
+            color: #222222;
+        }
+
+        /* SECTION DIVIDERS */
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid #dce9e9;
+            margin: 45px 0;
+        }
+
+        /* INTERVIEW ACKNOWLEDGMENT */
+
+        .interview-acknowledgment {
+            margin: 35px 0;
+        }
+
+        .interview-information {
+            font-size: 18px;
+            font-style: italic;
+            color: #555555;
+            line-height: 1.7;
+        }
+
+        /* MULTIMEDIA AND IMAGE CREDITS */
+
+        .credits-section {
+            margin: 35px 0;
+        }
+
+        .credits-list {
+            list-style: none;
+            margin: 25px 0;
+            padding: 0;
+        }
+
+        .credits-list li {
+            font-size: 19px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #dce9e9;
+        }
+
+        .credits-list li:last-child {
+            border-bottom: none;
+        }
+
+        .credit-label {
+            color: #205f6e;
+            font-weight: bold;
+        }
+
+        /* PREVIOUS AND NEXT PAGE */
+
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 2px solid #205f6e;
+            padding-top: 25px;
+            margin-top: 60px;
+        }
+
+        .page-navigation a {
+            color: #205f6e;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 12px 18px;
+        }
+
+        .page-navigation a:hover {
+            background-color: #8acdc6;
+        }
+
+        footer {
+            border-top: 2px solid #205f6e;
+            min-height: 40px;
+        }
+
+        /* TABLET DESIGN */
+
+        @media (max-width: 1050px) {
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 15px;
+            }
+
+            nav a,
+            .dropdown-button {
+                font-size: 17px;
+                padding: 10px 15px;
+            }
+
+        }
+
+        /* MOBILE DESIGN */
+
+        @media (max-width: 700px) {
+
+            .references-content {
+                padding: 40px 15px;
+            }
+
+            .page-label {
+                font-size: 14px;
+                letter-spacing: 3px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            .featured-reference {
+                padding: 22px 20px;
+            }
+
+            .reference-list li {
+                font-size: 18px;
+                padding-left: 25px;
+                text-indent: -25px;
+            }
+
+            .credits-list li {
+                font-size: 17px;
+            }
+
+            .interview-information {
+                font-size: 17px;
+            }
+
+            .page-navigation a {
+                font-size: 16px;
+                padding: 10px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION BAR -->
+
+        <header>
+
+            <nav aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+
+                <details class="dropdown">
+
+                    <summary class="dropdown-button">
+                        Chapters
+                    </summary>
+
+                    <div class="dropdown-content">
+
+                        <a href="chapter1.html">Chapter 1</a>
+                        <a href="chapter2.html">Chapter 2</a>
+                        <a href="chapter3.html">Chapter 3</a>
+                        <a href="chapter4.html">Chapter 4</a>
+                        <a href="chapter5.html">Chapter 5</a>
+                        <a href="chapter6.html">Chapter 6</a>
+
+                    </div>
+
+                </details>
+
+                <a href="audience.html">Audience</a>
+                <a href="takeaways.html">Takeaways</a>
+                <a href="authors.html">Authors</a>
+
+                <a href="references.html"
+                   class="active"
+                   aria-current="page">
+                    References
+                </a>
+
+            </nav>
+
+        </header>
+
+        <!-- MAIN REFERENCES CONTENT -->
+
+        <main class="references-content">
+
+            <div class="page-label">
+                SCHOLARLY RESOURCES
+            </div>
+
+            <h1>References</h1>
+
+            <div class="page-information">
+                Sources informing this review
+                and scholarly conversation
+            </div>
+
+            <div class="accent-line"></div>
+
+            <!-- BOOK UNDER REVIEW -->
+
+            <section>
+
+                <h2>Book Under Review</h2>
+
+                <div class="featured-reference">
+
+                    <p>
+                        Moses, J., &amp; Tham, J. ([Year]).
+                        <em>Writing to learn in teams:
+                        A collaborative writing playbook
+                        for students across the curriculum.</em>
+                        [Publisher].
+                    </p>
+
+                    <!-- Insert verified publisher link here. -->
+
+                </div>
+
+            </section>
+
+            <!-- SCHOLARLY REFERENCES -->
+
+            <section>
+
+                <h2>References</h2>
+
+                <ul class="reference-list">
+
+                    <!-- REFERENCE 1 -->
+
+                    <li>
+                        [Insert first scholarly reference here.]
+                    </li>
+
+                    <!-- REFERENCE 2 -->
+
+                    <li>
+                        [Insert second scholarly reference here.]
+                    </li>
+
+                    <!-- REFERENCE 3 -->
+
+                    <li>
+                        [Insert third scholarly reference here.]
+                    </li>
+
+                    <!-- REFERENCE 4 -->
+
+                    <li>
+                        [Insert fourth scholarly reference here.]
+                    </li>
+
+                    <!-- REFERENCE 5 -->
+
+                    <li>
+                        [Insert fifth scholarly reference here.]
+                    </li>
+
+                    <!-- REFERENCE 6 -->
+
+                    <li>
+                        [Insert sixth scholarly reference here.]
+                    </li>
+
+                    <!-- Add additional references as needed. -->
+
+                </ul>
+
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- INTERVIEW ACKNOWLEDGMENT -->
+
+            <section class="interview-acknowledgment">
+
+                <h2>Interview Acknowledgment</h2>
+
+                <p>
+                    This webtext incorporates excerpts from
+                    an interview with Joe Moses, Jason Tham,
+                    and Meghalee Das, conducted by David Ornelas.
+                </p>
+
+                <p>
+                    The interview accompanies the chapter
+                    reviews and provides additional perspectives
+                    on collaborative writing, writing pedagogy,
+                    and the broader scholarly conversations
+                    surrounding
+                    <em>Writing to Learn in Teams.</em>
+                </p>
+
+                <div class="interview-information">
+
+                    Interviewer: David Ornelas
+                    <br>
+
+                    Interview participants:
+                    Joe Moses, Jason Tham, and Meghalee Das
+                    <br>
+
+                    Interview date: [Insert date]
+                    <br>
+
+                    Interview format: [Insert format]
+
+                </div>
+
+                <p>
+                    [Insert additional acknowledgment
+                    or information regarding the interview,
+                    recording, transcription, and permission
+                    to reproduce interview excerpts.]
+                </p>
+
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- MULTIMEDIA AND IMAGE CREDITS -->
+
+            <section class="credits-section">
+
+                <h2>Multimedia and Image Credits</h2>
+
+                <ul class="credits-list">
+
+                    <li>
+                        <span class="credit-label">
+                            Book Cover:
+                        </span>
+
+                        <em>Writing to Learn in Teams.</em>
+                        [Insert image source and copyright
+                        or permission information.]
+                    </li>
+
+                    <li>
+                        <span class="credit-label">
+                            Joe Moses Photograph:
+                        </span>
+
+                        [Insert photograph source and
+                        attribution information.]
+                    </li>
+
+                    <li>
+                        <span class="credit-label">
+                            Jason Tham Photograph:
+                        </span>
+
+                        [Insert photograph source and
+                        attribution information.]
+                    </li>
+
+                    <li>
+                        <span class="credit-label">
+                            Meghalee Das Photograph:
+                        </span>
+
+                        [Insert photograph source and
+                        attribution information.]
+                    </li>
+
+                    <li>
+                        <span class="credit-label">
+                            David Ornelas Photograph:
+                        </span>
+
+                        [Insert photograph credit.]
+                    </li>
+
+                    <li>
+                        <span class="credit-label">
+                            Interview Audio and Transcripts:
+                        </span>
+
+                        Interview conducted by David Ornelas.
+                        [Insert recording, transcription,
+                        and permission information.]
+                    </li>
+
+                    <li>
+                        <span class="credit-label">
+                            Webtext Design and Development:
+                        </span>
+
+                        David Ornelas.
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <!-- PREVIOUS PAGE AND RETURN HOME -->
+
+            <div class="page-navigation">
+
+                <a href="authors.html">
+                    &larr; Authors
+                </a>
+
+                <a href="index.html">
+                    Return to Home &rarr;
+                </a>
+
+            </div>
+
+        </main>
+
+        <footer></footer>
+
+    </div>
+
+</body>
+</html>
