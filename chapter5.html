@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chapter 5 | Writing to Learn in Teams</title>
+
+    <style>
+
+        /* GENERAL PAGE DESIGN */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #ffffff;
+            color: #222222;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .container {
+            max-width: 1500px;
+            width: 94%;
+            margin: 0 auto;
+        }
+
+        /* NAVIGATION BAR */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 25px 35px 15px;
+            border-bottom: 2px solid #205f6e;
+        }
+
+        nav a,
+        .dropdown-button {
+            display: block;
+            padding: 13px 25px;
+            color: #222222;
+            text-decoration: none;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        nav a:hover,
+        .dropdown-button:hover {
+            background-color: #8acdc6;
+        }
+
+        /* CHAPTER DROPDOWN */
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-button {
+            cursor: pointer;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .dropdown-button::-webkit-details-marker {
+            display: none;
+        }
+
+        .dropdown-button::after {
+            content: " ▾";
+            margin-left: 8px;
+        }
+
+        .dropdown-button.active {
+            background-color: #205f6e;
+            color: #ffffff;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 185px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .dropdown-content a {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 19px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .dropdown-content a.current {
+            background-color: #8acdc6;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #205f6e;
+            outline-offset: 3px;
+        }
+
+        /* MAIN CHAPTER CONTENT */
+
+        .chapter-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 65px 30px;
+        }
+
+        .chapter-label {
+            color: #205f6e;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 4vw, 54px);
+            font-weight: normal;
+            line-height: 1.2;
+            margin: 0 0 20px;
+        }
+
+        .chapter-information {
+            font-size: 18px;
+            color: #555555;
+            font-style: italic;
+        }
+
+        .accent-line {
+            width: 100px;
+            height: 4px;
+            background-color: #8acdc6;
+            margin: 30px 0 45px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: normal;
+            color: #205f6e;
+            margin-top: 40px;
+            margin-bottom: 18px;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        /* INTERVIEW SECTIONS */
+
+        .interview-box {
+            background-color: #f1f7f7;
+            border-left: 5px solid #205f6e;
+            padding: 28px 32px;
+            margin: 35px 0;
+        }
+
+        .interview-label {
+            color: #205f6e;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .interview-question {
+            font-size: 21px;
+            font-style: italic;
+            line-height: 1.6;
+            margin: 0 0 20px;
+        }
+
+        audio {
+            display: block;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        /* INTERVIEW TRANSCRIPT */
+
+        .transcript {
+            border-top: 1px solid #8acdc6;
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+
+        .transcript summary {
+            cursor: pointer;
+            color: #205f6e;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .transcript p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        /* PREVIOUS AND NEXT PAGE */
+
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 2px solid #205f6e;
+            padding-top: 25px;
+            margin-top: 60px;
+        }
+
+        .page-navigation a {
+            color: #205f6e;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 12px 18px;
+        }
+
+        .page-navigation a:hover {
+            background-color: #8acdc6;
+        }
+
+        footer {
+            border-top: 2px solid #205f6e;
+            min-height: 40px;
+        }
+
+        /* MOBILE AND TABLET DESIGN */
+
+        @media (max-width: 1050px) {
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 15px;
+            }
+
+            nav a,
+            .dropdown-button {
+                font-size: 17px;
+                padding: 10px 15px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .chapter-content {
+                padding: 40px 15px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            .interview-box {
+                padding: 20px;
+            }
+
+            .interview-question {
+                font-size: 19px;
+            }
+
+            .interview-label {
+                font-size: 12px;
+            }
+
+            .page-navigation a {
+                font-size: 16px;
+                padding: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION BAR -->
+
+        <header>
+
+            <nav aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+
+                <details class="dropdown">
+
+                    <summary class="dropdown-button active">
+                        Chapters
+                    </summary>
+
+                    <div class="dropdown-content">
+
+                        <a href="chapter1.html">Chapter 1</a>
+                        <a href="chapter2.html">Chapter 2</a>
+                        <a href="chapter3.html">Chapter 3</a>
+                        <a href="chapter4.html">Chapter 4</a>
+
+                        <a href="chapter5.html"
+                           class="current"
+                           aria-current="page">
+                            Chapter 5
+                        </a>
+
+                        <a href="chapter6.html">Chapter 6</a>
+
+                    </div>
+
+                </details>
+
+                <a href="audience.html">Audience</a>
+                <a href="takeaways.html">Takeaways</a>
+                <a href="authors.html">Authors</a>
+                <a href="references.html">References</a>
+
+            </nav>
+
+        </header>
+
+        <!-- MAIN CHAPTER CONTENT -->
+
+        <main class="chapter-content">
+
+            <div class="chapter-label">
+                CHAPTER 05
+            </div>
+
+            <h1>
+                A Productive Process for Writing in Teams
+            </h1>
+
+            <div class="chapter-information">
+                Writing to Learn in Teams | Pages 121–170
+            </div>
+
+            <div class="accent-line"></div>
+
+            <!-- FIRST SECTION OF BOOK REVIEW -->
+
+            <section>
+
+                <h2>
+                    A Human-Centered Approach to
+                    Collaborative Writing
+                </h2>
+
+                <p>
+                    [Insert your introduction to Chapter 5
+                    and its central argument here.]
+                </p>
+
+                <p>
+                    [Discuss the authors' approach to
+                    developing a productive collaborative
+                    writing process through human-centered
+                    design, structured activities, and
+                    project management.]
+                </p>
+
+                <p>
+                    [Examine how the collaborative writing
+                    process considers both the needs of
+                    the intended audience and the needs
+                    of individual team members.]
+                </p>
+
+            </section>
+
+            <!-- SECOND SECTION OF BOOK REVIEW -->
+
+            <section>
+
+                <h2>Empathy and Design Thinking</h2>
+
+                <p>
+                    [Discuss the relationship between
+                    design thinking, empathy, and
+                    collaborative writing as presented
+                    in Chapter 5.]
+                </p>
+
+                <p>
+                    [Examine how considering the needs
+                    and perspectives of others can
+                    inform collaborative decision-making
+                    and the writing process.]
+                </p>
+
+                <p>
+                    [Introduce Interview Question 7 by
+                    connecting human-centered design
+                    practices to the role of empathy
+                    in collaborative writing teams.]
+                </p>
+
+            </section>
+
+            <!-- INTERVIEW QUESTION 7 -->
+
+            <section class="interview-box">
+
+                <div class="interview-label">
+                    IN CONVERSATION WITH MOSES AND THAM
+                </div>
+
+                <div class="question-number">
+                    Interview Question 7
+                </div>
+
+                <p class="interview-question">
+                    What role does empathy play in helping
+                    students become more effective writers
+                    and teammates?
+                </p>
+
+                <audio controls
+                       preload="none"
+                       aria-label="Interview question 7 recording">
+
+                    <source src="audio/question7.mp3"
+                            type="audio/mpeg">
+
+                    Your browser does not support audio playback.
+
+                </audio>
+
+                <details class="transcript">
+
+                    <summary>Read interview transcript</summary>
+
+                    <p>
+                        [Insert the authors' response to
+                        Interview Question 7 here.]
+                    </p>
+
+                </details>
+
+            </section>
+
+            <!-- THIRD SECTION OF BOOK REVIEW -->
+
+            <section>
+
+                <h2>
+                    Balancing Productivity with Human Needs
+                </h2>
+
+                <p>
+                    [Expand upon the authors' interview
+                    response and connect their discussion
+                    of empathy to the collaborative
+                    writing processes presented in
+                    Chapter 5.]
+                </p>
+
+                <p>
+                    [Discuss the relationship between
+                    productivity, project management,
+                    iterative writing, and the needs
+                    of individual team members.]
+                </p>
+
+                <p>
+                    [Examine how instructors can implement
+                    structured collaborative writing
+                    processes while remaining attentive
+                    to students' different experiences,
+                    abilities, and learning needs.]
+                </p>
+
+            </section>
+
+            <!-- CONCLUDING SECTION -->
+
+            <section>
+
+                <h2>Critical Reflections</h2>
+
+                <p>
+                    [Insert your critical assessment of
+                    Chapter 5, including its strengths,
+                    limitations, and contributions to
+                    collaborative writing pedagogy.]
+                </p>
+
+                <p>
+                    [Discuss the pedagogical implications
+                    of incorporating human-centered
+                    design, design thinking, and
+                    project management into writing
+                    instruction across the curriculum.]
+                </p>
+
+            </section>
+
+            <!-- PREVIOUS AND NEXT PAGE -->
+
+            <div class="page-navigation">
+
+                <a href="chapter4.html">
+                    &larr; Chapter 4
+                </a>
+
+                <a href="chapter6.html">
+                    Chapter 6 &rarr;
+                </a>
+
+            </div>
+
+        </main>
+
+        <footer></footer>
+
+    </div>
+
+</body>
+</html>
