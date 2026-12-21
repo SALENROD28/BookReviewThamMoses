@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -297,6 +296,35 @@
             }
         }
 
+    .transcript .transcript-instructions {
+            font-size: 15px;
+            color: #555555;
+            font-style: italic;
+            margin-top: 18px;
+            margin-bottom: 25px;
+        }
+        .timestamp {
+            color: #205f6e;
+            background-color: transparent;
+            border: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 4px 6px;
+            margin-right: 8px;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+        }
+        .timestamp:hover {
+            background-color: #8acdc6;
+            color: #205f6e;
+        }
+        .timestamp:focus-visible {
+            outline: 3px solid #205f6e;
+            outline-offset: 3px;
+        }
     </style>
 </head>
 
@@ -422,7 +450,7 @@
             <section class="interview-box">
 
                 <div class="interview-label">
-                    IN CONVERSATION WITH MOSES AND THAM
+                    IN CONVERSATION WITH MOSES, THAM, AND DAS
                 </div>
 
                 <div class="question-number">
@@ -430,14 +458,11 @@
                 </div>
 
                 <p class="interview-question">
-                    How can students carry the collaborative
-                    writing skills developed in this book
-                    into other academic and professional
-                    settings?
+                    What do you hope instructors across different disciplines take away from the approaches presented in this book?
                 </p>
 
-                <audio controls
-                       preload="none"
+                <audio id="question8-audio" controls
+                       preload="metadata"
                        aria-label="Interview question 8 recording">
 
                     <source src="audio/question8.mp3"
@@ -451,10 +476,11 @@
 
                     <summary>Read interview transcript</summary>
 
-                    <p>
-                        [Insert the authors' response to
-                        Interview Question 8 here.]
-                    </p>
+                    <p class="transcript-instructions">Timestamps refer to the original full interview. Click a timestamp to play the corresponding portion of this audio clip.</p>
+                    <p><button type="button" class="timestamp" onclick="seekAudio('question8-audio', 0.0)" aria-label="Play David Ornelas at interview timestamp 44:23">[44:23]</button> <strong>David Ornelas:</strong> Yes, and with that, what do you hope instructors across different disciplines take away from the approaches presented in the book?</p>
+                    <p><button type="button" class="timestamp" onclick="seekAudio('question8-audio', 10.7)" aria-label="Play Joe Moses at interview timestamp 44:34">[44:34]</button> <strong>Joe Moses:</strong> I appreciated the way Jason started the book with, you know. things are not… things don&#x27;t happen automatically. Collaboration doesn&#x27;t happen automatically. It happens for… out of an intention, out of a lot of…Well, a strategy and purposeful design. Around the environment and the process, and the way you build that trust, and the way you build the relationships in the team. How you frame what a writing… what writing is? And so, though, that kind of framing that… that Jason started… starts the book with, I think, sets the tone for the whole… for the whole rest of the… For the whole rest of the text. for reflection. That reflection piece that says, what kind of an organization are we? What kind of a team do we want to be? And what kind of an experience do we want to grow out of this opportunity?</p>
+                    <p><button type="button" class="timestamp" onclick="seekAudio('question8-audio', 76.39)" aria-label="Play David Ornelas at interview timestamp 45:39">[45:39]</button> <strong>David Ornelas:</strong> Wonderful. I…</p>
+                    <p><button type="button" class="timestamp" onclick="seekAudio('question8-audio', 77.57)" aria-label="Play Meghalee Das at interview timestamp 45:41">[45:41]</button> <strong>Meghalee Das:</strong> Oh, sorry, I was just gonna add one little thing. During summer, my brother visited me, and he works in the IT industry, and I was telling him about this book, and he actually started reading it, and he bought our book, too, because this is a person who has more industry experience. And was, very fascinated by some of the techniques, and, you know, industry folks are very familiar with Agile, as well as design thinking, but I was really, happy to hear response from an industry perspective, including our case studies, as well as some of the techniques that we have mentioned there. So my, hope is that instructors from different disciplines find our case studies as well as those scenarios useful. They can be used as models and examples in their classes to help students understand the collaborative process, but also perhaps, you know, take some of those techniques in their own projects also as they work on various projects, whether it&#x27;s an academic project or industry-facing project, and use some of those techniques, because they are not just gimmicky techniques, they are really adding structure and going to help, improve some of those, those, steps of various, steps of collaboration.</p>
 
                 </details>
 
@@ -541,5 +567,23 @@
 
     </div>
 
+<script>
+        function seekAudio(audioId, seconds) {
+            const audio = document.getElementById(audioId);
+            if (!audio) return;
+            function startPlayback() {
+                audio.currentTime = seconds;
+                audio.play().catch(function(error) {
+                    console.error("Audio playback error:", error);
+                });
+            }
+            if (audio.readyState >= 1) {
+                startPlayback();
+            } else {
+                audio.addEventListener("loadedmetadata", startPlayback, {once: true});
+                audio.load();
+            }
+        }
+    </script>
 </body>
 </html>
