@@ -104,7 +104,8 @@
         }
 
         a:focus-visible,
-        summary:focus-visible {
+        summary:focus-visible,
+        button:focus-visible {
             outline: 3px solid #205f6e;
             outline-offset: 3px;
         }
@@ -215,6 +216,36 @@
             font-size: 18px;
             line-height: 1.7;
             margin-top: 20px;
+        }
+
+        /* CLICKABLE TRANSCRIPT TIMESTAMPS */
+
+        .transcript .transcript-instructions {
+            font-size: 15px;
+            color: #555555;
+            font-style: italic;
+            margin-top: 18px;
+            margin-bottom: 25px;
+        }
+
+        .timestamp {
+            color: #205f6e;
+            background-color: transparent;
+            border: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 4px 6px;
+            margin-right: 8px;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+        }
+
+        .timestamp:hover {
+            background-color: #8acdc6;
+            color: #205f6e;
         }
 
         /* PREVIOUS AND NEXT PAGE */
@@ -398,8 +429,9 @@
                     writing as a valuable way of learning?
                 </p>
 
-                <audio controls
-                       preload="none"
+                <audio id="question1-audio"
+                       controls
+                       preload="metadata"
                        aria-label="Interview question 1 recording">
 
                     <source src="audio/question1.mp3"
@@ -413,19 +445,102 @@
 
                     <summary>Read interview transcript</summary>
 
-                    <p><strong>David Ornelas:</strong> Wonderful, great to have you all three here. To start off, my first question I have is, what experiences in your teaching or scholarship led you to see collaborative writing as a valuable way of learning?</p>
+                    <p class="transcript-instructions">
+                        Click on a timestamp to listen to that
+                        specific portion of the interview.
+                    </p>
 
-                    <p><strong>Joe Moses:</strong> Well, I can, you raised this question before we started, or I wanted to mention the fact that we got started in, What did we call it? An extreme? Not an extreme collaboration, but a…</p>
+                    <!-- DAVID ORNELAS -->
 
-                    <p><strong>Jason Tham:</strong> Radical.</p>
+                    <p>
+                        <button type="button"
+                                class="timestamp"
+                                onclick="seekAudio('question1-audio', 0)"
+                                aria-label="Play David Ornelas at 0 minutes">
+                            [00:00]
+                        </button>
 
-                    <p><strong>Joe Moses:</strong> Yeah, the radical collaboration model that NHL do, and Developed, and while working together, she framed it in design, design thinking process, and so we learned design thinking while doing design thinking, and while really realizing a lot of the benefits of collaboration, and that's when, Jason and I met, and Minneapolis, became interested in what a collaborative writing textbook could be.</p>
+                        <strong>David Ornelas:</strong>
 
-                    <p><strong>Jason Tham:</strong> Right. Yeah, I would also add, so this process really drew out, grew out of you know, like Joe said, that, in the context in which we worked together on a shared research project on wearable technologies, at the University of Minnesota, we were interested in, affordances and constraints of the emerging technologies for writing pedagogy and technical and professional communication. And in that process, we applied the design thinking attributes which informed the radical collaboration kind of model in our research group but this is really Joe's, you know, brainchild, if you will, on integrating Agile principles into teaching and practicing, collaborative writing and collaborative learning. So, that's sort of the seed of our, you know, on this project, and when, you know, when we started putting it together, we realized that there are different audiences, you know, there's student-facing and, instructor-facing, and also perhaps, you know, a more workplace-targeted audience as well. So when we approached Parlor Press on this project, you know, David Blakesley, suggested that we write three books instead of one for this project. So that's kind of how it took shape, and we started 2019, you know, all the way through the last project was published, you know, just last year.</p>
+                        Wonderful, great to have you all three here. To start off, my first question I have is, what experiences in your teaching or scholarship led you to see collaborative writing as a valuable way of learning?
+                    </p>
 
-                    <p><strong>Meghalee Das:</strong> Yeah, and, as Jason mentioned, there are 3 books in the series. I came in the final book, which is Collaborative Writing at Work, which was more workplace-oriented, and based on my experiences in the industry, as well as how I approach teaching. Collaboration has always been an integral part of how I teach, whether it's students doing small group projects or bigger projects throughout the semester. I think it's a really important skill. There is so much scholarship, which shows that, especially in TPC, it is a very important skill that we want our students to learn, because, again, in the workplace, this is something that they will definitely need, which is the primary audience for our, final book, and so, I was doing some research in collaboration, as well as a textbook which I had co-authored with another cohort member of mine on project management and collaboration, where we had a lot of examples, and case studies, and this particular book, was a perfect opportunity for me to, explore some of those ideas, also from both a workplace-oriented approach, as well as a scholarly approach.</p>
+                    <!-- JOE MOSES -->
 
-               </details>
+                    <p>
+                        <button type="button"
+                                class="timestamp"
+                                onclick="seekAudio('question1-audio', 15.73)"
+                                aria-label="Play Joe Moses at 16 seconds">
+                            [00:16]
+                        </button>
+
+                        <strong>Joe Moses:</strong>
+
+                        Well, I can, you raised this question before we started, or I wanted to mention the fact that we got started in, What did we call it? An extreme? Not an extreme collaboration, but a…
+                    </p>
+
+                    <!-- JASON THAM -->
+
+                    <p>
+                        <button type="button"
+                                class="timestamp"
+                                onclick="seekAudio('question1-audio', 34.98)"
+                                aria-label="Play Jason Tham at 35 seconds">
+                            [00:35]
+                        </button>
+
+                        <strong>Jason Tham:</strong>
+
+                        Radical.
+                    </p>
+
+                    <!-- JOE MOSES -->
+
+                    <p>
+                        <button type="button"
+                                class="timestamp"
+                                onclick="seekAudio('question1-audio', 35.52)"
+                                aria-label="Play Joe Moses at 36 seconds">
+                            [00:36]
+                        </button>
+
+                        <strong>Joe Moses:</strong>
+
+                        Yeah, the radical collaboration model that NHL do, and Developed, and while working together, she framed it in design, design thinking process, and so we learned design thinking while doing design thinking, and while really realizing a lot of the benefits of collaboration, and that's when, Jason and I met, and Minneapolis, became interested in what a collaborative writing textbook could be.
+                    </p>
+
+                    <!-- JASON THAM -->
+
+                    <p>
+                        <button type="button"
+                                class="timestamp"
+                                onclick="seekAudio('question1-audio', 69.59)"
+                                aria-label="Play Jason Tham at 1 minute and 10 seconds">
+                            [01:10]
+                        </button>
+
+                        <strong>Jason Tham:</strong>
+
+                        Right. Yeah, I would also add, so this process really drew out, grew out of you know, like Joe said, that, in the context in which we worked together on a shared research project on wearable technologies, at the University of Minnesota, we were interested in, affordances and constraints of the emerging technologies for writing pedagogy and technical and professional communication. And in that process, we applied the design thinking attributes which informed the radical collaboration kind of model in our research group but this is really Joe's, you know, brainchild, if you will, on integrating Agile principles into teaching and practicing, collaborative writing and collaborative learning. So, that's sort of the seed of our, you know, on this project, and when, you know, when we started putting it together, we realized that there are different audiences, you know, there's student-facing and, instructor-facing, and also perhaps, you know, a more workplace-targeted audience as well. So when we approached Parlor Press on this project, you know, David Blakesley, suggested that we write three books instead of one for this project. So that's kind of how it took shape, and we started 2019, you know, all the way through the last project was published, you know, just last year.
+                    </p>
+
+                    <!-- MEGHALEE DAS -->
+
+                    <p>
+                        <button type="button"
+                                class="timestamp"
+                                onclick="seekAudio('question1-audio', 179.75)"
+                                aria-label="Play Meghalee Das at 3 minutes">
+                            [03:00]
+                        </button>
+
+                        <strong>Meghalee Das:</strong>
+
+                        Yeah, and, as Jason mentioned, there are 3 books in the series. I came in the final book, which is Collaborative Writing at Work, which was more workplace-oriented, and based on my experiences in the industry, as well as how I approach teaching. Collaboration has always been an integral part of how I teach, whether it's students doing small group projects or bigger projects throughout the semester. I think it's a really important skill. There is so much scholarship, which shows that, especially in TPC, it is a very important skill that we want our students to learn, because, again, in the workplace, this is something that they will definitely need, which is the primary audience for our, final book, and so, I was doing some research in collaboration, as well as a textbook which I had co-authored with another cohort member of mine on project management and collaboration, where we had a lot of examples, and case studies, and this particular book, was a perfect opportunity for me to, explore some of those ideas, also from both a workplace-oriented approach, as well as a scholarly approach.
+                    </p>
+
+                </details>
 
             </section>
 
@@ -526,5 +641,48 @@
 
     </div>
 
+    <!-- CLICKABLE AUDIO TIMESTAMP FUNCTION -->
+
+    <script>
+
+        function seekAudio(audioId, seconds) {
+
+            const audio = document.getElementById(audioId);
+
+            if (!audio) {
+                return;
+            }
+
+            function startPlayback() {
+
+                audio.currentTime = seconds;
+
+                audio.play().catch(function(error) {
+                    console.error("Audio playback error:", error);
+                });
+
+            }
+
+            if (audio.readyState >= 1) {
+
+                startPlayback();
+
+            } else {
+
+                audio.addEventListener(
+                    "loadedmetadata",
+                    startPlayback,
+                    { once: true }
+                );
+
+                audio.load();
+
+            }
+
+        }
+
+    </script>
+
 </body>
 </html>
+
