@@ -217,6 +217,37 @@
             margin-top: 20px;
         }
 
+        /* CLICKABLE TRANSCRIPT TIMESTAMPS */
+        .transcript .transcript-instructions {
+            font-size: 15px;
+            color: #555555;
+            font-style: italic;
+            margin-top: 18px;
+            margin-bottom: 25px;
+        }
+        .timestamp {
+            color: #205f6e;
+            background-color: transparent;
+            border: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 4px 6px;
+            margin-right: 8px;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+        }
+        .timestamp:hover {
+            background-color: #8acdc6;
+            color: #205f6e;
+        }
+        .timestamp:focus-visible {
+            outline: 3px solid #205f6e;
+            outline-offset: 3px;
+        }
+
         /* PREVIOUS AND NEXT PAGE */
 
         .page-navigation {
@@ -586,5 +617,23 @@
 
     </div>
 
+    <script>
+        function seekAudio(audioId, seconds) {
+            const audio = document.getElementById(audioId);
+            if (!audio) return;
+            function startPlayback() {
+                audio.currentTime = seconds;
+                audio.play().catch(function(error) {
+                    console.error("Audio playback error:", error);
+                });
+            }
+            if (audio.readyState >= 1) {
+                startPlayback();
+            } else {
+                audio.addEventListener("loadedmetadata", startPlayback, {once: true});
+                audio.load();
+            }
+        }
+    </script>
 </body>
 </html>
