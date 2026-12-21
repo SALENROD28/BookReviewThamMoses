@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -217,6 +216,36 @@
             margin-top: 20px;
         }
 
+        .transcript .transcript-instructions {
+            font-size: 15px;
+            color: #555555;
+            font-style: italic;
+            margin-top: 18px;
+            margin-bottom: 25px;
+        }
+        .timestamp {
+            color: #205f6e;
+            background-color: transparent;
+            border: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 4px 6px;
+            margin-right: 8px;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+        }
+        .timestamp:hover {
+            background-color: #8acdc6;
+            color: #205f6e;
+        }
+        .timestamp:focus-visible {
+            outline: 3px solid #205f6e;
+            outline-offset: 3px;
+        }
+
         /* PREVIOUS AND NEXT PAGE */
 
         .page-navigation {
@@ -429,7 +458,7 @@
             <section class="interview-box">
 
                 <div class="interview-label">
-                    IN CONVERSATION WITH MOSES AND THAM
+                    IN CONVERSATION WITH MOSES, THAM, AND DAS
                 </div>
 
                 <div class="question-number">
@@ -442,8 +471,8 @@
                     and teammates?
                 </p>
 
-                <audio controls
-                       preload="none"
+                <audio id="question7-audio" controls
+                       preload="metadata"
                        aria-label="Interview question 7 recording">
 
                     <source src="audio/question7.mp3"
@@ -457,9 +486,18 @@
 
                     <summary>Read interview transcript</summary>
 
+                    <p class="transcript-instructions">Timestamps refer to the original full interview. Click a timestamp to play the corresponding portion of this audio clip.</p>
                     <p>
-                        [Insert the authors' response to
-                        Interview Question 7 here.]
+                        <button type="button" class="timestamp" onclick="seekAudio('question7-audio', 0.00)" aria-label="Play David Ornelas at interview timestamp 37:40">[37:40]</button>
+                        <strong>David Ornelas:</strong> Alright, going back to the empathy conversation, what role does empathy play in helping students become more effective riders and teammates?
+                    </p>
+                    <p>
+                        <button type="button" class="timestamp" onclick="seekAudio('question7-audio', 14.55)" aria-label="Play Jason Tham at interview timestamp 37:54">[37:54]</button>
+                        <strong>Jason Tham:</strong> I think empathy on two levels. As a concept, you know, Introduces students to… Being vulnerable, themselves, and seeing the vulnerability… vulnerability in others, so that they can, you know, empathize, right? They can, like, understand that people have to, Either learn something, give up something, or experience something in order to succeed in, certain activities. But on the practical level, empathy, allows us to create, activities, like, say when you&#x27;re doing research, right, one…Thing that empathy is…advocating for is such that you do the active work of understanding people, so that means going out and talking to people, going out and collecting narratives and documenting people&#x27;s lived and embodied experiences. Right? That is a reminder, I think, for a lot of us who are so used to just, like, oh, I think I know what students are experiencing, or I know, exactly what, working in a team is like. So for the instructor, I think empathy, keeps reminding us to always be learning, and not just assume that everyone comes in with the same sort of…expectations. For the students, then, it gives them the tool to go out and do research. And, as they&#x27;re doing, writing, or as, when they&#x27;re creating, proposed solutions for issues that they&#x27;re working on. It reminds them that they have to…not just imagine their audience. They have to really go out there to engage with real people in real lives and situations, such that whatever that they are, working on, has relevance, has, practical, like, implications, and has consequences, right? And I think those are, important…Attributes that comes from empathy. So that&#x27;s, I think, one of the most powerful things about design thinking is that it leads with that, rather than, the assumptions. That, people have about others. Which we so easily default into, because That&#x27;s the easy way, and that&#x27;s time-saving, and and we also trust ourselves as experts, and be like, well, I know exactly, kind of, like, what I&#x27;m doing, why do I need to go out and talk more with people? But I think it&#x27;s a reminder that We actually don&#x27;t. We… things keep changing around us, and there are social conditions, political conditions, and peoples have different material, experiences that needs to be understood. And that it&#x27;s our job to really do that before we… Make any kind of…Recommendations, or, implement any sort of, Activities, as part of the teaching or learning process.
+                    </p>
+                    <p>
+                        <button type="button" class="timestamp" onclick="seekAudio('question7-audio', 230.73)" aria-label="Play Meghalee Das at interview timestamp 41:30">[41:30]</button>
+                        <strong>Meghalee Das:</strong> Yeah, and combining the, you know, the last two questions that you had, David, about both, you know, like, trust and empathy, I think they go together, both, like, as an instructor, as a person in a workplace setting, as just a person in general, as a human in general. I think, you know, we can talk about lots of research of how psychological safety is one of the most important things necessary in a team for it to be successful. But besides just looking at it from a research perspective, if you just look at it from a human perspective. people are going to make up these teams, whether you are working in a student project, whether you&#x27;re working in a workplace. And if a team member doesn&#x27;t feel safe with a team member to express their views, or to get feedback in a way that is constructive, and you know that it is not feedback that is going to harm them, they are not going to be able to say what they want to say. And so these things don&#x27;t just happen in one go, there are various, you know, structures and techniques that we&#x27;ve been talking about in the book, in this conversation, that help create the setting to build that psychological safety, but it does come from a place of empathy, of active listening, of understanding and recognizing that not everybody comes from the same place people have different experiences, and that listening, that empathizing, that research, which is also part of empathy and design thinking, to understand our users, understand our team members, and then, listening and then giving feedback when needed is really helpful. One of the techniques that we do talk about in the book, I think it is called, it&#x27;s one of the retrospectives, or I think it&#x27;s called focused retrospective. So, Agile, again, has lots and lots of different techniques and lots of different, methods of facilitating trust and empathy, and one of the things which we call focused retrospective is when a particular cycle of a project is over, usually short cycles, we go back as a team and talk about, like, what worked, what didn&#x27;t work, what made us feel that this was a successful part of the project, or what were some challenges that we personally felt? Or where did I feel supported? Where did I feel like I could do with a little more support? These kind of discussions, these short discussions after short cycles of a project, again, helps, improve the transparency, which is very important for trust and empathy, and then also, not just in terms of, like. building interpersonal relationships, it actually helps making some of the tasks more transparent also, and what specific support structures are needed to make the project successful, as well as make the collaborative experience more successful. So it&#x27;s all connected, there are various, obviously, techniques, but I think as long as we begin from a place of empathy, it just makes it a little more easier.
                     </p>
 
                 </details>
@@ -542,5 +580,23 @@
 
     </div>
 
+    <script>
+        function seekAudio(audioId, seconds) {
+            const audio = document.getElementById(audioId);
+            if (!audio) return;
+            function startPlayback() {
+                audio.currentTime = seconds;
+                audio.play().catch(function(error) {
+                    console.error("Audio playback error:", error);
+                });
+            }
+            if (audio.readyState >= 1) {
+                startPlayback();
+            } else {
+                audio.addEventListener("loadedmetadata", startPlayback, {once: true});
+                audio.load();
+            }
+        }
+    </script>
 </body>
 </html>
