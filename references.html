@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -349,6 +348,42 @@
 
         }
 
+        /* LIGHT GREEN INFORMATION PANELS */
+        .information-panel {
+            background-color: #f1f7f7;
+            border-left: 5px solid #205f6e;
+            padding: 32px 40px;
+            margin: 0 0 32px;
+        }
+        .information-panel h2 {
+            font-size: 32px;
+            margin: 0 0 24px;
+        }
+        .information-panel h3 {
+            color: #205f6e;
+            font-size: 24px;
+            font-weight: normal;
+            margin: 26px 0 16px;
+        }
+        .information-panel .featured-reference {
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0 0 25px;
+        }
+        .information-panel .reference-list,
+        .information-panel .credits-list {
+            margin-bottom: 0;
+        }
+        .information-panel > :last-child {
+            margin-bottom: 0;
+        }
+        @media (max-width: 700px) {
+            .information-panel { padding: 22px 20px; }
+            .information-panel h2 { font-size: 27px; }
+            .information-panel h3 { font-size: 22px; }
+        }
+
     </style>
 </head>
 
@@ -414,11 +449,12 @@
 
             <div class="accent-line"></div>
 
-            <!-- BOOK UNDER REVIEW -->
+            <!-- THREE INFORMATION PANELS -->
 
-            <section>
+            <section class="information-panel" aria-labelledby="references-heading">
+                <h2 id="references-heading">References</h2>
 
-                <h2>Book Under Review</h2>
+                <h3>Book Under Review</h3>
 
                 <div class="featured-reference">
 
@@ -434,13 +470,7 @@
 
                 </div>
 
-            </section>
-
-            <!-- SCHOLARLY REFERENCES -->
-
-            <section>
-
-                <h2>References</h2>
+                <h3>Scholarly References</h3>
 
                 <ul class="reference-list">
 
@@ -483,16 +513,18 @@
                     <!-- Add additional references as needed. -->
 
                 </ul>
-
             </section>
 
-            <hr class="section-divider">
+            <section class="information-panel" aria-labelledby="ai-use-heading">
+                <h2 id="ai-use-heading">AI Use</h2>
 
-            <!-- INTERVIEW ACKNOWLEDGMENT -->
+                <p>[Insert AI use disclosure here.]</p>
+            </section>
 
-            <section class="interview-acknowledgment">
+            <section class="information-panel" aria-labelledby="acknowledgments-heading">
+                <h2 id="acknowledgments-heading">Acknowledgments</h2>
 
-                <h2>Interview Acknowledgment</h2>
+                <h3>Interview Acknowledgment</h3>
 
                 <p>
                     This webtext incorporates excerpts from
@@ -532,15 +564,7 @@
                     to reproduce interview excerpts.]
                 </p>
 
-            </section>
-
-            <hr class="section-divider">
-
-            <!-- MULTIMEDIA AND IMAGE CREDITS -->
-
-            <section class="credits-section">
-
-                <h2>Multimedia and Image Credits</h2>
+                <h3>Multimedia and Image Credits</h3>
 
                 <ul class="credits-list">
 
@@ -608,7 +632,6 @@
                     </li>
 
                 </ul>
-
             </section>
 
             <!-- PREVIOUS PAGE AND RETURN HOME -->
