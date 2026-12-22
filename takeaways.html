@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -340,7 +339,36 @@
             }
         }
 
-    </style>
+    .transcript .transcript-instructions {
+            font-size: 15px;
+            color: #555555;
+            font-style: italic;
+            margin-top: 18px;
+            margin-bottom: 25px;
+        }
+        .timestamp {
+            color: #205f6e;
+            background-color: transparent;
+            border: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 4px 6px;
+            margin-right: 8px;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+        }
+        .timestamp:hover {
+            background-color: #8acdc6;
+            color: #205f6e;
+        }
+        .timestamp:focus-visible {
+            outline: 3px solid #205f6e;
+            outline-offset: 3px;
+        }
+        </style>
 </head>
 
 <body>
@@ -420,7 +448,7 @@
                     [Introduce the central themes that
                     emerged throughout your reading
                     of the six chapters and your
-                    conversation with Moses and Tham.]
+                    conversation with Moses, Tham, and Das.]
                 </p>
 
             </section>
@@ -561,7 +589,7 @@
             <section class="interview-box">
 
                 <div class="interview-label">
-                    IN CONVERSATION WITH MOSES AND THAM
+                    IN CONVERSATION WITH MOSES, THAM, AND DAS
                 </div>
 
                 <div class="question-number">
@@ -569,12 +597,12 @@
                 </div>
 
                 <p class="interview-question">
-                    What do you hope readers ultimately
-                    take away from Writing to Learn in Teams?
+                    Looking back at the book now, is there anything you would add,
+                    reconsider, or want to explore further moving forward?
                 </p>
 
-                <audio controls
-                       preload="none"
+                <audio id="question9-audio" controls
+                       preload="metadata"
                        aria-label="Interview question 9 recording">
 
                     <source src="audio/question9.mp3"
@@ -588,10 +616,18 @@
 
                     <summary>Read interview transcript</summary>
 
-                    <p>
-                        [Insert the authors' response to
-                        Interview Question 9 here.]
-                    </p>
+                    <p class="transcript-instructions">Timestamps refer to the original full interview. Click a timestamp to play the corresponding portion of this audio clip.</p>
+                    <p><button type="button" class="timestamp" onclick="seekAudio('question9-audio', 0.0)" aria-label="Play David Ornelas at interview timestamp 47:05">[47:05]</button> <strong>David Ornelas:</strong> Looking back at the book now, is there anything you would add, reconsider, or want to explore further moving forward?</p>
+                    <p><button type="button" class="timestamp" onclick="seekAudio('question9-audio', 9.59)" aria-label="Play Jason Tham at interview timestamp 47:14">[47:14]</button> <strong>Jason Tham:</strong> I think earlier I mentioned, just kind of, like, off the top of my head, the different kind of energy that people bring to, and how to balance that could be our next exploration you know, as with any project, right, any scholarship, it&#x27;s always sort of in the moment, and we produce it based on what we know one of the things that we had to tag on in the very last book here was the AI piece, in response to the growing, You know, sort of challenges, and also  anticipation about AI technologies, but looking back, if you just look at those examples, they are quite dated already, right? The way we count on the tool to do certain things, in facilitating team-based, projects. Now, with Agentic AI, for instance, it&#x27;s a whole other kind of agency question.</p>
+                    <p>What I&#x27;m observing, and again, this might not be something that you&#x27;re asking for or would include in the book review, but You know, how people are becoming more dependent on Tool than people. When it comes to completing tasks, you know, with the affordances of AI, I find myself, too, instead of asking a person on things that I might need, or a question I have, I&#x27;d rather turn to Google AI or, you know, my available ChatGBT or Claude to get quick answers, right, and solutions. So that mitigated some of the interactions that I otherwise would have with another person or another group of people if I were to consult with them.</p>
+                    <p>a lot of these, like, information finding, you know, like, steps exist in a group project, right? Say, if they&#x27;re doing… students are doing research, instead of brainstorming, or instead of, like, asking each other, like, questions, and they just simply each turn to their respective agents to get answers.</p>
+                    <p>I think that that is an interesting dynamic. I&#x27;m not think… I&#x27;m not saying that it&#x27;s good or bad in nature, but I&#x27;m just seeing that as a phenomenon that we&#x27;re becoming more solo now, because now I have something that I can count on and get answers really quickly, rather than having to turn to people and have to do all this interpersonal, kind of, like, interactions that some people may not like But I don&#x27;t know, like, down the road, will we crave it more? Because now that we lack it, I don&#x27;t know. That&#x27;s another kind of, like, things to continue to come up as we evolve with technologies, like, you know, Evolution is always such a cliche term now. But… But we are kind of changing our… practices based on what&#x27;s available to us, and that we adapt, and then we… we change again. So…That&#x27;s what&#x27;s in my head right now.</p>
+                    <p><button type="button" class="timestamp" onclick="seekAudio('question9-audio', 205.44)" aria-label="Play Joe Moses at interview timestamp 50:30">[50:30]</button> <strong>Joe Moses:</strong> lines, and, and… how you…You have this wonderful way. We&#x27;ve worked together now for 7 years, and Jason will drop this idea. And it&#x27;s this kind of direction-changing idea, and really exciting, and then… and then he&#x27;ll just move on really quickly, and I&#x27;ll say, well, wait, wait, wait! I want to be in on this fourth book.</p>
+                    <p>I want to explore these questions, and because I&#x27;m feeling the same way, I&#x27;m loving engaging with AI, and the thing that I would add to this volume that I… that I didn&#x27;t, was AI governance and what all that means for organizations around ethics and review and myriad questions. But, back to the idea of this generative relationship of people is so exciting. And so thanks again for bringing that up, Jason.</p>
+                    <p><button type="button" class="timestamp" onclick="seekAudio('question9-audio', 270.78)" aria-label="Play Meghalee Das at interview timestamp 51:36">[51:36]</button> <strong>Meghalee Das:</strong> Yeah, I think AI is on everybody&#x27;s mind, especially with a technology that is developing so fast, so quickly, and how that is impacting a human relationship with AI in a professional setting. That definitely impacts the collaborative process, especially in the industry, maybe lesser in the in the academic setting, but there are various, you know, proprietary tools that various companies have, that they are expected to use for their collaborative work. Some of them, even if they don&#x27;t want to, I&#x27;m getting, you know, some stories of how people are expected to use those AI tools, and how… what kind of impact that has on collaboration, based on your own personal ethics, as well as expectations of, of. your workplace, of what collaboration means.</p>
+                    <p>So I think these are, you know, questions that, already, I would say, we… some of it we started answering in this book itself, and we talk about, you know, AI as a tool in aiding collaborative writing. But then, because the tool itself is developing so fast, there are newer questions emerging that either need to be answered, I won&#x27;t call them gaps, but then they are things that definitely need to be expanded upon, and different directions and branches that they&#x27;re all taking.</p>
+                    <p>And one thing that I personally find interesting, just based on my own research, as well as the work done in this project, was just, just collaborative synthesis. I&#x27;ve been thinking more and more about that, that, you know, when we are writing as a team, as a group of very different people together working on a project, synthesizing all these different perspectives, whether it is synthesizing user research or synthesizing perspectives within team dynamics, that can be, difficult sometimes. And so, how do we synthesize those ideas in a way that is beneficial to the project, as well as, again, within the team dynamics? I think this is an area that we can definitely explore, including some of the challenges, as well as opportunities in collaborative synthesis.</p>
+                    <p><button type="button" class="timestamp" onclick="seekAudio('question9-audio', 404.1)" aria-label="Play David Ornelas at interview timestamp 53:49">[53:49]</button> <strong>David Ornelas:</strong> Thank you. I really appreciate you all muting me today.</p>
 
                 </details>
 
@@ -672,7 +708,7 @@
 
                 <p>
                     [Reflect on how your conversation
-                    with Moses and Tham expanded,
+                    with Moses, Tham, and Das expanded,
                     complicated, or reinforced your
                     understanding of the book.]
                 </p>
@@ -706,5 +742,23 @@
 
     </div>
 
+<script>
+        function seekAudio(audioId, seconds) {
+            const audio = document.getElementById(audioId);
+            if (!audio) return;
+            function startPlayback() {
+                audio.currentTime = seconds;
+                audio.play().catch(function(error) {
+                    console.error("Audio playback error:", error);
+                });
+            }
+            if (audio.readyState >= 1) {
+                startPlayback();
+            } else {
+                audio.addEventListener("loadedmetadata", startPlayback, {once: true});
+                audio.load();
+            }
+        }
+    </script>
 </body>
 </html>
