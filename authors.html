@@ -202,8 +202,6 @@
             z-index: 1;
         }
 
-        /* PHOTOGRAPH PLACEHOLDERS */
-
         .photo-placeholder {
             position: absolute;
             inset: 0;
@@ -434,8 +432,6 @@
             }
         }
 
-        /* ACCESSIBILITY WITHOUT JAVASCRIPT */
-
         .no-script-message {
             color: #555555;
             font-style: italic;
@@ -446,1060 +442,970 @@
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- NAVIGATION BAR -->
+    <!-- NAVIGATION BAR -->
 
-        <header>
+    <header>
 
-            <nav aria-label="Main navigation">
+        <nav aria-label="Main navigation">
 
-                <a href="index.html">Home</a>
+            <a href="index.html">Home</a>
 
-                <details class="dropdown">
+            <details class="dropdown">
 
-                    <summary class="dropdown-button">
-                        Chapters
-                    </summary>
+                <summary class="dropdown-button">
+                    Chapters
+                </summary>
 
-                    <div class="dropdown-content">
+                <div class="dropdown-content">
 
-                        <a href="chapter1.html">Chapter 1</a>
-                        <a href="chapter2.html">Chapter 2</a>
-                        <a href="chapter3.html">Chapter 3</a>
-                        <a href="chapter4.html">Chapter 4</a>
-                        <a href="chapter5.html">Chapter 5</a>
-                        <a href="chapter6.html">Chapter 6</a>
+                    <a href="chapter1.html">Chapter 1</a>
+                    <a href="chapter2.html">Chapter 2</a>
+                    <a href="chapter3.html">Chapter 3</a>
+                    <a href="chapter4.html">Chapter 4</a>
+                    <a href="chapter5.html">Chapter 5</a>
+                    <a href="chapter6.html">Chapter 6</a>
 
-                    </div>
-
-                </details>
-
-                <a href="audience.html">Audience</a>
-                <a href="takeaways.html">Takeaways</a>
-
-                <a href="authors.html"
-                   class="active"
-                   aria-current="page">
-                    Authors
-                </a>
-
-                <a href="references.html">References</a>
-
-            </nav>
-
-        </header>
-
-        <!-- MAIN AUTHORS CONTENT -->
-
-        <main class="authors-content">
-
-            <div class="page-heading">
-
-                <div class="page-label">
-                    AUTHORS &amp; CONTRIBUTORS
                 </div>
 
-                <h1>The People Behind the Conversation</h1>
+            </details>
 
-                <div class="page-information">
-                    Select a contributor to explore their background.
+            <a href="audience.html">Audience</a>
+            <a href="takeaways.html">Takeaways</a>
+
+            <a href="authors.html"
+               class="active"
+               aria-current="page">
+                Authors
+            </a>
+
+            <a href="references.html">References</a>
+
+        </nav>
+
+    </header>
+
+    <!-- MAIN AUTHORS CONTENT -->
+
+    <main class="authors-content">
+
+        <div class="page-heading">
+
+            <div class="page-label">
+                AUTHORS &amp; CONTRIBUTORS
+            </div>
+
+            <h1>The People Behind the Conversation</h1>
+
+            <div class="page-information">
+                Select a contributor to explore their background.
+            </div>
+
+            <div class="accent-line"></div>
+
+        </div>
+
+        <!-- CLICKABLE CONTRIBUTOR PHOTOGRAPHS -->
+
+        <div class="contributors-grid"
+             role="group"
+             aria-label="Select a contributor">
+
+            <!-- JOE MOSES -->
+
+            <button type="button"
+                    class="contributor-card active"
+                    data-profile="moses"
+                    aria-controls="moses"
+                    aria-pressed="true">
+
+                <span class="photo-frame">
+
+                    <span class="photo-placeholder"
+                          aria-hidden="true">
+
+                        <svg viewBox="0 0 64 64"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="3">
+                            <circle cx="32" cy="20" r="10"/>
+                            <path d="M12 53 C12 29, 52 29, 52 53"/>
+                        </svg>
+
+                    </span>
+
+                    <img src="images/joe-moses.jpg"
+                         alt="Portrait of Joe Moses"
+                         class="contributor-photo"
+                         onerror="this.style.display='none'">
+
+                </span>
+
+                <span class="contributor-name">
+                    Joe Moses
+                </span>
+
+                <span class="contributor-role">
+                    Book Co-Author
+                </span>
+
+            </button>
+
+            <!-- JASON THAM -->
+
+            <button type="button"
+                    class="contributor-card"
+                    data-profile="tham"
+                    aria-controls="tham"
+                    aria-pressed="false">
+
+                <span class="photo-frame">
+
+                    <span class="photo-placeholder"
+                          aria-hidden="true">
+
+                        <svg viewBox="0 0 64 64"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="3">
+                            <circle cx="32" cy="20" r="10"/>
+                            <path d="M12 53 C12 29, 52 29, 52 53"/>
+                        </svg>
+
+                    </span>
+
+                    <img src="images/jason-tham.jpg"
+                         alt="Portrait of Jason Tham"
+                         class="contributor-photo"
+                         onerror="this.style.display='none'">
+
+                </span>
+
+                <span class="contributor-name">
+                    Jason Tham
+                </span>
+
+                <span class="contributor-role">
+                    Book Co-Author
+                </span>
+
+            </button>
+
+            <!-- MEGHALEE DAS -->
+
+            <button type="button"
+                    class="contributor-card"
+                    data-profile="das"
+                    aria-controls="das"
+                    aria-pressed="false">
+
+                <span class="photo-frame">
+
+                    <span class="photo-placeholder"
+                          aria-hidden="true">
+
+                        <svg viewBox="0 0 64 64"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="3">
+                            <circle cx="32" cy="20" r="10"/>
+                            <path d="M12 53 C12 29, 52 29, 52 53"/>
+                        </svg>
+
+                    </span>
+
+                    <img src="images/meghalee-das.jpg"
+                         alt="Portrait of Meghalee Das"
+                         class="contributor-photo"
+                         onerror="this.style.display='none'">
+
+                </span>
+
+                <span class="contributor-name">
+                    Meghalee Das
+                </span>
+
+                <span class="contributor-role">
+                    Interview Contributor
+                </span>
+
+            </button>
+
+            <!-- DAVID ORNELAS -->
+
+            <button type="button"
+                    class="contributor-card"
+                    data-profile="ornelas"
+                    aria-controls="ornelas"
+                    aria-pressed="false">
+
+                <span class="photo-frame">
+
+                    <span class="photo-placeholder"
+                          aria-hidden="true">
+
+                        <svg viewBox="0 0 64 64"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="3">
+                            <circle cx="32" cy="20" r="10"/>
+                            <path d="M12 53 C12 29, 52 29, 52 53"/>
+                        </svg>
+
+                    </span>
+
+                    <img src="images/david-ornelas.jpg"
+                         alt="Portrait of David Ornelas"
+                         class="contributor-photo"
+                         onerror="this.style.display='none'">
+
+                </span>
+
+                <span class="contributor-name">
+                    David Ornelas
+                </span>
+
+                <span class="contributor-role">
+                    Reviewer &amp; Interviewer
+                </span>
+
+            </button>
+
+        </div>
+
+        <noscript>
+
+            <p class="no-script-message">
+                JavaScript is disabled. All contributor
+                biographies are displayed below.
+            </p>
+
+        </noscript>
+
+        <!-- BIOGRAPHY DISPLAY AREA -->
+
+        <div id="profile-display" aria-live="polite">
+
+            <!-- JOE MOSES BIOGRAPHY -->
+
+            <section id="moses"
+                     class="profile-panel"
+                     aria-labelledby="moses-heading">
+
+                <h2 id="moses-heading">Dr. Joe Moses</h2>
+
+                <div class="profile-affiliation">
+                    Senior Lecturer |
+                    Department of Writing Studies |
+                    University of Minnesota
                 </div>
 
-                <div class="accent-line"></div>
+                <h3>Biography</h3>
 
-            </div>
-
-            <!-- CLICKABLE CONTRIBUTOR PHOTOGRAPHS -->
-
-            <div class="contributors-grid"
-                 role="group"
-                 aria-label="Select a contributor">
-
-                <!-- JOE MOSES -->
-
-                <button type="button"
-                        class="contributor-card active"
-                        data-profile="moses"
-                        aria-controls="moses"
-                        aria-pressed="true">
-
-                    <span class="photo-frame">
-
-                        <span class="photo-placeholder"
-                              aria-hidden="true">
-
-                            <svg viewBox="0 0 64 64"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="3">
-
-                                <circle cx="32" cy="20" r="10"/>
-
-                                <path d="M12 53
-                                         C12 29, 52 29, 52 53"/>
-
-                            </svg>
-
-                        </span>
-
-                        <img src="images/joe-moses.jpg"
-                             alt="Portrait of Joe Moses"
-                             class="contributor-photo"
-                             onerror="this.style.display='none'">
-
-                    </span>
-
-                    <span class="contributor-name">
-                        Joe Moses
-                    </span>
-
-                    <span class="contributor-role">
-                        Book Co-Author
-                    </span>
-
-                </button>
-
-                <!-- JASON THAM -->
-
-                <button type="button"
-                        class="contributor-card"
-                        data-profile="tham"
-                        aria-controls="tham"
-                        aria-pressed="false">
-
-                    <span class="photo-frame">
-
-                        <span class="photo-placeholder"
-                              aria-hidden="true">
-
-                            <svg viewBox="0 0 64 64"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="3">
-
-                                <circle cx="32" cy="20" r="10"/>
-
-                                <path d="M12 53
-                                         C12 29, 52 29, 52 53"/>
-
-                            </svg>
-
-                        </span>
-
-                        <img src="images/jason-tham.jpg"
-                             alt="Portrait of Jason Tham"
-                             class="contributor-photo"
-                             onerror="this.style.display='none'">
-
-                    </span>
-
-                    <span class="contributor-name">
-                        Jason Tham
-                    </span>
-
-                    <span class="contributor-role">
-                        Book Co-Author
-                    </span>
-
-                </button>
-
-                <!-- MEGHALEE DAS -->
-
-                <button type="button"
-                        class="contributor-card"
-                        data-profile="das"
-                        aria-controls="das"
-                        aria-pressed="false">
-
-                    <span class="photo-frame">
-
-                        <span class="photo-placeholder"
-                              aria-hidden="true">
-
-                            <svg viewBox="0 0 64 64"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="3">
-
-                                <circle cx="32" cy="20" r="10"/>
-
-                                <path d="M12 53
-                                         C12 29, 52 29, 52 53"/>
-
-                            </svg>
-
-                        </span>
-
-                        <img src="images/meghalee-das.jpg"
-                             alt="Portrait of Meghalee Das"
-                             class="contributor-photo"
-                             onerror="this.style.display='none'">
-
-                    </span>
-
-                    <span class="contributor-name">
-                        Meghalee Das
-                    </span>
-
-                    <span class="contributor-role">
-                        Interview Contributor
-                    </span>
-
-                </button>
-
-                <!-- DAVID ORNELAS -->
-
-                <button type="button"
-                        class="contributor-card"
-                        data-profile="ornelas"
-                        aria-controls="ornelas"
-                        aria-pressed="false">
-
-                    <span class="photo-frame">
-
-                        <span class="photo-placeholder"
-                              aria-hidden="true">
-
-                            <svg viewBox="0 0 64 64"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="3">
-
-                                <circle cx="32" cy="20" r="10"/>
-
-                                <path d="M12 53
-                                         C12 29, 52 29, 52 53"/>
-
-                            </svg>
-
-                        </span>
-
-                        <img src="images/david-ornelas.jpg"
-                             alt="Portrait of David Ornelas"
-                             class="contributor-photo"
-                             onerror="this.style.display='none'">
-
-                    </span>
-
-                    <span class="contributor-name">
-                        David Ornelas
-                    </span>
-
-                    <span class="contributor-role">
-                        Reviewer &amp; Interviewer
-                    </span>
-
-                </button>
-
-            </div>
-
-            <noscript>
-
-                <p class="no-script-message">
-                    JavaScript is disabled. All contributor
-                    biographies are displayed below.
+                <p>
+                    Joe Moses is a senior lecturer in the Department
+                    of Writing Studies at the University of Minnesota,
+                    where he teaches courses in information design,
+                    technical and professional writing, project design
+                    and development, and first-year writing. He earned
+                    his Ph.D. and M.A. in English from the University
+                    of Minnesota and his B.F.A. in Creative Writing
+                    from Emerson College. His teaching and research
+                    interests include collaborative writing, technical
+                    and professional communication, writing across
+                    the curriculum, design thinking, and
+                    technology-enhanced learning. Since 1993, Moses
+                    has also worked collaboratively with professionals
+                    across various industries, bringing his professional
+                    writing experience into his teaching and scholarship.
                 </p>
 
-            </noscript>
-
-            <!-- BIOGRAPHY DISPLAY AREA -->
-
-            <div id="profile-display" aria-live="polite">
-
-<!-- JOE MOSES BIOGRAPHY -->
-
-
-<!-- JOE MOSES BIOGRAPHY -->
-
-<section id="moses"
-         class="profile-panel"
-         aria-labelledby="moses-heading">
-
-    <h2 id="moses-heading">Dr. Joe Moses</h2>
-
-    <div class="profile-affiliation">
-        Senior Lecturer, Department of Writing Studies |
-        University of Minnesota
-    </div>
-
-    <!-- RESEARCH INTERESTS -->
-
-    <h3>Research Interests</h3>
-
-    <p>
-        University writing; technical and professional
-        communication; multidisciplinary writing;
-        collaborative writing in courses across the
-        curriculum; collaborative writing at work.
-    </p>
-
-    <!-- SELECTED PUBLICATIONS -->
-
-    <h3>Selected Publications</h3>
-
-    <div style="font-size: 19px; line-height: 1.8;">
-
-        <p>
-            <em>Collaborative Writing at Work:
-            A Playbook for Teams</em>
-            (Forthcoming, as listed in CV).
-        </p>
-
-        <p>
-            <em>Writing to Learn in Teams:
-            A Collaborative Writing Playbook for
-            Students Across the Curriculum</em> (2023).
-        </p>
-
-        <p>
-            Collaborative Writing: Lessons from
-            Multi-Authored Scientific Research (2023).
-        </p>
-
-        <p>
-            Supporting Inclusive Participation in
-            Team Writing Projects (2022).
-        </p>
-
-        <p>
-            <em>Collaborative Writing Playbook:
-            An Instructor’s Guide to Designing Writing
-            Projects for Student Teams</em> (2021).
-        </p>
-
-        <p>
-            Agile Writing: A Project Management
-            Approach to Learning (2015).
-        </p>
-
-    </div>
-
-    <!-- PROFESSIONAL LINKS -->
-
-    <div class="profile-links">
-
-        <a href="https://cla.umn.edu/about/directory/profile/moses004"
-           target="_blank"
-           rel="noopener noreferrer">
-            University of Minnesota Faculty Profile
-        </a>
-
-    </div>
-
-    <!-- SOURCE ATTRIBUTION -->
-
-    <p style="
-        font-size: 15px;
-        font-style: italic;
-        color: #555555;
-        margin-top: 20px;
-    ">
-        Sources: Joseph Moses, Curriculum Vitae
-        (December 2025), and University of Minnesota
-        faculty profile.
-    </p>
-
-</section>
-
-
-<!-- JASON THAM BIOGRAPHY -->
-
-
-<!-- JASON THAM BIOGRAPHY -->
-
-<section id="tham"
-         class="profile-panel"
-         aria-labelledby="tham-heading"
-         hidden>
-
-    <h2 id="tham-heading">Dr. Jason Tham</h2>
-
-    <div class="profile-affiliation">
-        Associate Professor of Technical Communication
-        and Rhetoric |
-        Assistant Chair, Department of English |
-        Texas Tech University
-    </div>
-
-    <!-- RESEARCH INTERESTS -->
-
-    <h3>Research Interests</h3>
-
-    <p>
-        Design thinking; emerging technologies;
-        community-engaged scholarship;
-        user experience (UX);
-        artificial intelligence and collaborative writing;
-        accessibility and inclusion;
-        cross-cultural design.
-    </p>
-
-    <!-- SELECTED PUBLICATIONS -->
-
-    <h3>Selected Publications</h3>
-
-    <div style="font-size: 19px; line-height: 1.8;">
-
-        <p>
-            <em>User Experience: The Basics</em> (2026).
-        </p>
-
-        <p>
-            <em>Collaborative Writing at Work:
-            A Playbook for Teams</em>
-            (Forthcoming, as listed in Moses's CV).
-        </p>
-
-        <p>
-            <em>The Rhetoric of Design Thinking:
-            Histories, Theories, and Methods for
-            Innovation in Technical Communication</em>
-            (2025).
-        </p>
-
-        <p>
-            <em>Designing for Social Justice:
-            Community-Engaged Approaches in Technical
-            and Professional Communication</em> (2025).
-        </p>
-
-        <p>
-            <em>Keywords in Making:
-            A Rhetorical Primer</em> (2024).
-        </p>
-
-        <p>
-            <em>UX Writing:
-            Designing User-Centered Content</em> (2023).
-        </p>
-
-        <p>
-            <em>Writing to Learn in Teams:
-            A Collaborative Writing Playbook for
-            Students Across the Curriculum</em> (2023).
-        </p>
-
-        <p>
-            <em>Keywords in Design Thinking:
-            A Lexical Primer for Technical
-            Communicators and Designers</em> (2022).
-        </p>
-
-        <p>
-            <em>Designing Technical and Professional
-            Communication: Strategies for the
-            Global Community</em> (2021).
-        </p>
-
-        <p>
-            <em>Design Thinking in Technical Communication:
-            Solving Problems through Making and
-            Collaboration</em> (2021).
-        </p>
-
-        <p>
-            <em>Collaborative Writing Playbook:
-            An Instructor’s Guide to Designing Writing
-            Projects for Student Teams</em> (2021).
-        </p>
-
-    </div>
-
-    <!-- PROFESSIONAL LINKS -->
-
-    <div class="profile-links">
-
-        <a href="https://jasontham.com/"
-           target="_blank"
-           rel="noopener noreferrer">
-            Personal Website
-        </a>
-
-        <span aria-hidden="true">|</span>
-
-        <a href="https://jasontham.com/researchprojects/"
-           target="_blank"
-           rel="noopener noreferrer">
-            Research Projects
-        </a>
-
-        <span aria-hidden="true">|</span>
-
-        <a href="https://jasontham.com/researchprojects/publications/"
-           target="_blank"
-           rel="noopener noreferrer">
-            Complete Publications
-        </a>
-
-    </div>
-
-    <!-- SOURCE ATTRIBUTION -->
-
-    <p style="
-        font-size: 15px;
-        font-style: italic;
-        color: #555555;
-        margin-top: 20px;
-    ">
-        Sources: Jason Tham's professional website,
-        research projects, and publications pages;
-        Joseph Moses's CV for the forthcoming
-        collaborative writing book.
-    </p>
-
-</section>
-
-                <!-- MEGHALEE DAS BIOGRAPHY -->
-
-<section id="das"
-         class="profile-panel"
-         aria-labelledby="das-heading"
-         hidden>
-
-    <h2 id="das-heading">Dr. Meghalee Das</h2>
-
-    <div class="profile-affiliation">
-        Assistant Professor |
-        School of Writing, Rhetoric and
-        Technical Communication |
-        James Madison University
-    </div>
-
-    <!-- RESEARCH INTERESTS -->
-
-    <h3>Research Interests</h3>
-
-    <p>
-        User experience and usability,
-        intercultural technical communication,
-        programmatic assessment,
-        workplace collaborative writing,
-        online instructional design,
-        digital rhetoric.
-    </p>
-
-    <!-- SELECTED PUBLICATIONS -->
-
-    <h3>Selected Publications</h3>
-
-    <div style="font-size: 19px; line-height: 1.8;">
-
-        <p>
-            <em>Collaborative Writing at Work:
-            A Playbook for Teams</em> (2026).
-        </p>
-
-        <p>
-            Teaching Style Guides as Content Strategy
-            Across Disciplines: An Experience Report
-            from Technical Communication and
-            Engineering Classrooms (2026).
-        </p>
-
-        <p>
-            Diversifying Online TPC Pedagogies
-            with Insights from International
-            Students (2025).
-        </p>
-
-        <p>
-            Using Affinity Diagrams to Study Zoom’s
-            Design and Online Teaching Practices
-            (2025).
-        </p>
-
-        <p>
-            Translation and Localization in
-            Global Technical Communication (2024).
-        </p>
-
-        <p>
-            Peer Review in Synchronous Online
-            Learning Environments (2024).
-        </p>
-
-        <p>
-            Tactical Organizing: What Can the
-            r/wallstreetbets and GameStop Frenzy
-            Teach Us About Technical Communication
-            in a Networked Age (2022).
-        </p>
-
-        <p>
-            Designing for Cultural Inclusivity:
-            A Study of International Patrons’
-            User Experience with University
-            Library Services (2022).
-        </p>
-
-    </div>
-
-    <!-- PROFESSIONAL LINKS -->
-
-    <div class="profile-links">
-
-        <a href="https://www.jmu.edu/wrtc/people/das-meghalee.shtml"
-           target="_blank"
-           rel="noopener noreferrer">
-            James Madison University Faculty Profile
-        </a>
-
-    </div>
-
-    <!-- SOURCE ATTRIBUTION -->
-
-    <p style="
-        font-size: 15px;
-        font-style: italic;
-        color: #555555;
-        margin-top: 20px;
-    ">
-        Source: Meghalee Das's James Madison
-        University faculty profile.
-    </p>
-
-</section>
-                
-<!-- DAVID ORNELAS BIOGRAPHY -->
-
-<section id="ornelas"
-         class="profile-panel"
-         aria-labelledby="ornelas-heading"
-         hidden>
-
-    <h2 id="ornelas-heading">David Ornelas</h2>
-
-    <div class="profile-affiliation">
-        Ph.D. Student in Technical Communication
-        and Rhetoric |
-        Department of English |
-        Texas Tech University
-    </div>
-
-    <!-- ACADEMIC BIOGRAPHY -->
-
-    <h3>Academic Biography</h3>
-
-    <p>
-        David Ornelas is a Ph.D. student in Technical
-        Communication and Rhetoric at Texas Tech
-        University and a recipient of the J.T. and
-        Margaret Talkington Graduate Fellowship.
-        He earned his M.A. in Rhetoric and Writing
-        Studies in 2023, his M.A. in Liberal Arts
-        and Sciences in 2021, and his B.A. in Rhetoric
-        and Writing Studies in 2017, all from
-        San Diego State University. His master's
-        thesis, <em>White Bodies, Muscles, and Abs:
-        Digital and Visual Rhetoric in Gay Center
-        Media</em>, was completed in 2023.
-    </p>
-
-    <p>
-        Ornelas has held teaching appointments at
-        San Diego State University, California State
-        University San Marcos, the University of
-        California San Diego, and Texas Tech University.
-        His teaching experience includes rhetoric
-        and writing studies, first-year composition,
-        analytical writing, and online instruction.
-        He currently serves as President of the
-        Texas Tech Raider Rhetoric Society student
-        chapter and as a conference proposal coach
-        for NCTE/CCCC. His professional service
-        also includes manuscript reviewing and
-        conference proposal reviewing.
-    </p>
-
-    <!-- RESEARCH INTERESTS -->
-
-    <h3>Research Interests</h3>
-
-    <p>
-        Queer rhetorics; platform and visual rhetorics;
-        digital rhetoric; technical and professional
-        communication; generative AI; rhetoric of
-        health and medicine.
-    </p>
-
-    <!-- SELECTED PUBLICATIONS -->
-
-    <h3>Selected Publications</h3>
-
-    <div style="font-size: 19px; line-height: 1.8;">
-
-        <p>
-            <a href="https://raider.pressbooks.pub/grantwriting/"
-               target="_blank"
-               rel="noopener noreferrer"
-               style="color: #205f6e;">
-                <em>Writing Grants, Building Care:
-                A Community-Centered Approach</em>
-            </a> (2026).
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                Co-authored with Rich Rice, R. B. Cole,
-                and L. N. Maher.
-                Raider Digital Publishing,
-                Texas Tech University Libraries.
-            </span>
-        </p>
-
-        <p>
-            <a href="https://doi.org/10.7940/M3INTERVIEWS.ORNELAS"
-               target="_blank"
-               rel="noopener noreferrer"
-               style="color: #205f6e;">
-                Queer Silence, and Digital Spaces:
-                An Interview with Dr. J. Logan Smilges
-            </a> (2026).
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>Kairos: A Journal of Rhetoric,
-                Technology, and Pedagogy.</em>
-            </span>
-        </p>
-
-        <p>
-            <a href="https://doi.org/10.32865/BJML7227"
-               target="_blank"
-               rel="noopener noreferrer"
-               style="color: #205f6e;">
-                Wait, Am I Being Creepy?
-                Awkward Encounters, Intercultural
-                Communication and Ethical Reflexivity
-                in Field Work
-            </a> (2026).
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                Co-authored book chapter.
-            </span>
-        </p>
-
-        <p>
-            <a href="https://programmaticperspectives.cptsc.org/index.php/jpp/article/view/56"
-               target="_blank"
-               rel="noopener noreferrer"
-               style="color: #205f6e;">
-                The Emergence of Jamboard Usage as a
-                Technical Communication Tool In a
-                Covid-19 Classroom
-            </a> (2024).
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>Programmatic Perspectives.</em>
-                Published in the collection recognized
-                with the 2025 NCTE/CCCC Best Original
-                Collection of Essays in Technical and
-                Scientific Communication award.
-            </span>
-        </p>
-
-    </div>
-
-    <!-- ACCEPTED AND FORTHCOMING SCHOLARSHIP -->
-
-    <h3>Accepted and Forthcoming Scholarship</h3>
-
-    <div style="font-size: 19px; line-height: 1.8;">
-
-        <p>
-            Charting Ethical and Digital Possibilities,
-            An Interview with Dr. Gavin P. Johnson on
-            the Field’s Evolving Landscape.
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>Digital Decades Histories &amp;
-                Future of Computers and Composition.</em>
-                WAC Clearinghouse and University Press
-                of Colorado.
-                Accepted with minor revisions.
-            </span>
-        </p>
-
-        <p>
-            Queer Silence, Pandemic Teaching, and
-            Mental Health: Challenging Obstacles
-            Through Writing Studies.
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>Mental Health in Writing Programs:
-                Breaking the Silence.</em>
-                Utah State University Press.
-                Accepted; forthcoming.
-            </span>
-        </p>
-
-        <p>
-            What Does the State Fear About Connection?
-            Review of <em>Abolitionist Intimacies:
-            Queer and Trans Migrants against the
-            Deportation State</em> by Eithne Luibhéid.
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>TSQ: Transgender Studies Quarterly.</em>
-                Accepted; forthcoming.
-            </span>
-        </p>
-
-        <p>
-            Review of <em>Minor Troubles:
-            Racial Figurations of Youth Sexuality
-            and Childhood’s Queerness.</em>
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>Peitho: Journal of the Coalition
-                of Feminist Scholars in the History
-                of Rhetoric &amp; Composition.</em>
-                Accepted; forthcoming.
-            </span>
-        </p>
-
-    </div>
-
-    <!-- CURRENT RESEARCH PROJECTS -->
-
-    <h3>Current Research Projects</h3>
-
-    <div style="font-size: 19px; line-height: 1.8;">
-
-        <p>
-            Sorting Desire: Queer Worldmaking,
-            Visibility, and the Gay Male Body.
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>Argot: A Journal of Queer
-                and Trans Rhetorics.</em>
-                Proposal accepted; in progress.
-            </span>
-        </p>
-
-        <p>
-            Designing for Queer Communities with and
-            around Generative AI: A Critical AI Literacy
-            Assignment for Technical Communication.
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>Designing with Generative AI in
-                Technical and Professional Communication:
-                Critical Perspectives, Practices,
-                and Pedagogies.</em>
-                Provisionally accepted.
-            </span>
-        </p>
-
-        <p>
-            Teaching with Generative AI: Evolving
-            Practices in Technical Communication and UX.
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>The Mega Journal.</em>
-                In progress.
-            </span>
-        </p>
-
-        <p>
-            Beyond Endurance: Queer Latinx Joy,
-            Refusal, and Feminist Rhetorical Resilience.
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>Peitho.</em>
-                In progress.
-            </span>
-        </p>
-
-        <p>
-            Interface Closets: Queering Technical
-            Documentation through the Rhetorics
-            of Digital Identity.
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>Queering Professional and Technical
-                Communication: Intersectional Approaches
-                to Theory and Practice.</em>
-                Abstract accepted; chapter in preparation.
-            </span>
-        </p>
-
-        <p>
-            Sensemaking across Disciplinary Boundaries:
-            An Interview on Writing Studies after
-            the De-chartering of CCCC.
-            <br>
-            <span style="font-size: 16px; color: #555555;">
-                <em>The WAC Journal.</em>
-                Proposal accepted; in progress.
-            </span>
-        </p>
-
-    </div>
-
-    <!-- SELECTED AWARDS AND RECOGNITION -->
-
-    <h3>Selected Awards and Recognition</h3>
-
-    <div style="font-size: 19px; line-height: 1.8;">
-
-        <p>
-            <strong>2027</strong> —
-            Modern Language Association (MLA)
-            Conference Travel Grant.
-        </p>
-
-        <p>
-            <strong>2026</strong> —
-            Texas Tech University Stotzer TCRH Scholarship.
-        </p>
-
-        <p>
-            <strong>2025</strong> —
-            NCTE/CCCC Best Original Collection of Essays
-            in Technical and Scientific Communication
-            (contributing author).
-        </p>
-
-        <p>
-            <strong>2024–2028</strong> —
-            J.T. and Margaret Talkington Graduate
-            Fellowship, Texas Tech University.
-        </p>
-
-    </div>
-
-    <!-- SCHOLARLY COLLABORATION -->
-
-    <h3>Scholarly Collaboration</h3>
-
-    <div style="
-        background-color: #ffffff;
-        border-left: 4px solid #8acdc6;
-        padding: 20px 25px;
-        margin: 20px 0 30px;
-    ">
-
-        <p style="margin-top: 0;">
-            Ornelas welcomes opportunities for scholarly
-            collaboration, co-authored publications,
-            conference presentations, digital scholarship,
-            and pedagogical projects related to his
-            research and teaching interests.
-        </p>
-
-        <p style="margin-bottom: 0;">
-            <strong>Contact:</strong>
-
-            <a href="mailto:daviorne@ttu.edu"
-               style="color: #205f6e;">
-                daviorne@ttu.edu
+                <p>
+                    Moses's scholarship examines collaborative writing
+                    practices in academic and professional environments,
+                    with particular attention to inclusive participation,
+                    teamwork, and project-based learning. He is the
+                    co-author of
+                    <em>Collaborative Writing Playbook: An Instructor’s
+                    Guide to Designing Writing Projects for Student
+                    Teams</em> (2021),
+                    <em>Writing to Learn in Teams: A Collaborative
+                    Writing Playbook for Students Across the
+                    Curriculum</em> (2023), and
+                    <em>Collaborative Writing at Work: A Playbook
+                    for Teams</em> (2026). His recent work also
+                    explores the integration of generative artificial
+                    intelligence into collaborative research and
+                    writing practices.
+                </p>
+
+                <h3>Professional Links</h3>
+
+                <div class="profile-links">
+
+                    <a href="https://cla.umn.edu/about/directory/profile/moses004"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        University Faculty Profile
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- JASON THAM BIOGRAPHY -->
+
+            <section id="tham"
+                     class="profile-panel"
+                     aria-labelledby="tham-heading"
+                     hidden>
+
+                <h2 id="tham-heading">Dr. Jason Tham</h2>
+
+                <div class="profile-affiliation">
+                    Associate Professor of Technical Communication
+                    and Rhetoric |
+                    Assistant Chair, Department of English |
+                    Texas Tech University
+                </div>
+
+                <h3>Research Interests</h3>
+
+                <p>
+                    Design thinking; emerging technologies;
+                    community-engaged scholarship;
+                    user experience (UX);
+                    artificial intelligence and collaborative writing;
+                    accessibility and inclusion;
+                    cross-cultural design.
+                </p>
+
+                <h3>Selected Publications</h3>
+
+                <div style="font-size: 19px; line-height: 1.8;">
+
+                    <p>
+                        <em>User Experience: The Basics</em> (2026).
+                    </p>
+
+                    <p>
+                        <em>Collaborative Writing at Work:
+                        A Playbook for Teams</em>
+                        (Forthcoming, as listed in Moses's CV).
+                    </p>
+
+                    <p>
+                        <em>The Rhetoric of Design Thinking:
+                        Histories, Theories, and Methods for
+                        Innovation in Technical Communication</em>
+                        (2025).
+                    </p>
+
+                    <p>
+                        <em>Designing for Social Justice:
+                        Community-Engaged Approaches in Technical
+                        and Professional Communication</em> (2025).
+                    </p>
+
+                    <p>
+                        <em>Keywords in Making:
+                        A Rhetorical Primer</em> (2024).
+                    </p>
+
+                    <p>
+                        <em>UX Writing:
+                        Designing User-Centered Content</em> (2023).
+                    </p>
+
+                    <p>
+                        <em>Writing to Learn in Teams:
+                        A Collaborative Writing Playbook for
+                        Students Across the Curriculum</em> (2023).
+                    </p>
+
+                    <p>
+                        <em>Keywords in Design Thinking:
+                        A Lexical Primer for Technical
+                        Communicators and Designers</em> (2022).
+                    </p>
+
+                    <p>
+                        <em>Designing Technical and Professional
+                        Communication: Strategies for the
+                        Global Community</em> (2021).
+                    </p>
+
+                    <p>
+                        <em>Design Thinking in Technical Communication:
+                        Solving Problems through Making and
+                        Collaboration</em> (2021).
+                    </p>
+
+                    <p>
+                        <em>Collaborative Writing Playbook:
+                        An Instructor’s Guide to Designing Writing
+                        Projects for Student Teams</em> (2021).
+                    </p>
+
+                </div>
+
+                <div class="profile-links">
+
+                    <a href="https://jasontham.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Personal Website
+                    </a>
+
+                    <span aria-hidden="true">|</span>
+
+                    <a href="https://jasontham.com/researchprojects/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Research Projects
+                    </a>
+
+                    <span aria-hidden="true">|</span>
+
+                    <a href="https://jasontham.com/researchprojects/publications/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Complete Publications
+                    </a>
+
+                </div>
+
+                <p style="font-size: 15px;
+                          font-style: italic;
+                          color: #555555;
+                          margin-top: 20px;">
+                    Sources: Jason Tham's professional website,
+                    research projects, and publications pages;
+                    Joseph Moses's CV for the forthcoming
+                    collaborative writing book.
+                </p>
+
+            </section>
+
+            <!-- MEGHALEE DAS BIOGRAPHY -->
+
+            <section id="das"
+                     class="profile-panel"
+                     aria-labelledby="das-heading"
+                     hidden>
+
+                <h2 id="das-heading">Dr. Meghalee Das</h2>
+
+                <div class="profile-affiliation">
+                    Assistant Professor |
+                    School of Writing, Rhetoric and
+                    Technical Communication |
+                    James Madison University
+                </div>
+
+                <h3>Research Interests</h3>
+
+                <p>
+                    User experience and usability,
+                    intercultural technical communication,
+                    programmatic assessment,
+                    workplace collaborative writing,
+                    online instructional design,
+                    digital rhetoric.
+                </p>
+
+                <h3>Selected Publications</h3>
+
+                <div style="font-size: 19px; line-height: 1.8;">
+
+                    <p>
+                        <em>Collaborative Writing at Work:
+                        A Playbook for Teams</em> (2026).
+                    </p>
+
+                    <p>
+                        Teaching Style Guides as Content Strategy
+                        Across Disciplines: An Experience Report
+                        from Technical Communication and
+                        Engineering Classrooms (2026).
+                    </p>
+
+                    <p>
+                        Diversifying Online TPC Pedagogies
+                        with Insights from International
+                        Students (2025).
+                    </p>
+
+                    <p>
+                        Using Affinity Diagrams to Study Zoom’s
+                        Design and Online Teaching Practices
+                        (2025).
+                    </p>
+
+                    <p>
+                        Translation and Localization in
+                        Global Technical Communication (2024).
+                    </p>
+
+                    <p>
+                        Peer Review in Synchronous Online
+                        Learning Environments (2024).
+                    </p>
+
+                    <p>
+                        Tactical Organizing: What Can the
+                        r/wallstreetbets and GameStop Frenzy
+                        Teach Us About Technical Communication
+                        in a Networked Age (2022).
+                    </p>
+
+                    <p>
+                        Designing for Cultural Inclusivity:
+                        A Study of International Patrons’
+                        User Experience with University
+                        Library Services (2022).
+                    </p>
+
+                </div>
+
+                <div class="profile-links">
+
+                    <a href="https://www.jmu.edu/wrtc/people/das-meghalee.shtml"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        James Madison University Faculty Profile
+                    </a>
+
+                </div>
+
+                <p style="font-size: 15px;
+                          font-style: italic;
+                          color: #555555;
+                          margin-top: 20px;">
+                    Source: Meghalee Das's James Madison
+                    University faculty profile.
+                </p>
+
+            </section>
+
+            <!-- DAVID ORNELAS BIOGRAPHY -->
+
+            <section id="ornelas"
+                     class="profile-panel"
+                     aria-labelledby="ornelas-heading"
+                     hidden>
+
+                <h2 id="ornelas-heading">David Ornelas</h2>
+
+                <div class="profile-affiliation">
+                    Ph.D. Student in Technical Communication
+                    and Rhetoric |
+                    Department of English |
+                    Texas Tech University
+                </div>
+
+                <h3>Academic Biography</h3>
+
+                <p>
+                    David Ornelas is a Ph.D. student in Technical
+                    Communication and Rhetoric at Texas Tech
+                    University and a recipient of the J.T. and
+                    Margaret Talkington Graduate Fellowship.
+                    He earned his M.A. in Rhetoric and Writing
+                    Studies in 2023, his M.A. in Liberal Arts
+                    and Sciences in 2021, and his B.A. in Rhetoric
+                    and Writing Studies in 2017, all from
+                    San Diego State University. His master's
+                    thesis, <em>White Bodies, Muscles, and Abs:
+                    Digital and Visual Rhetoric in Gay Center
+                    Media</em>, was completed in 2023.
+                </p>
+
+                <p>
+                    Ornelas has held teaching appointments at
+                    San Diego State University, California State
+                    University San Marcos, the University of
+                    California San Diego, and Texas Tech University.
+                    His teaching experience includes rhetoric
+                    and writing studies, first-year composition,
+                    analytical writing, and online instruction.
+                    He currently serves as President of the
+                    Texas Tech Raider Rhetoric Society student
+                    chapter and as a conference proposal coach
+                    for NCTE/CCCC. His professional service
+                    also includes manuscript reviewing and
+                    conference proposal reviewing.
+                </p>
+
+                <h3>Research Interests</h3>
+
+                <p>
+                    Queer rhetorics; platform and visual rhetorics;
+                    digital rhetoric; technical and professional
+                    communication; generative AI; rhetoric of
+                    health and medicine.
+                </p>
+
+                <h3>Selected Publications</h3>
+
+                <div style="font-size: 19px; line-height: 1.8;">
+
+                    <p>
+                        <a href="https://raider.pressbooks.pub/grantwriting/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           style="color: #205f6e;">
+                            <em>Writing Grants, Building Care:
+                            A Community-Centered Approach</em>
+                        </a> (2026).
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            Co-authored with Rich Rice, R. B. Cole,
+                            and L. N. Maher.
+                            Raider Digital Publishing,
+                            Texas Tech University Libraries.
+                        </span>
+                    </p>
+
+                    <p>
+                        <a href="https://doi.org/10.7940/M3INTERVIEWS.ORNELAS"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           style="color: #205f6e;">
+                            Queer Silence, and Digital Spaces:
+                            An Interview with Dr. J. Logan Smilges
+                        </a> (2026).
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>Kairos: A Journal of Rhetoric,
+                            Technology, and Pedagogy.</em>
+                        </span>
+                    </p>
+
+                    <p>
+                        <a href="https://doi.org/10.32865/BJML7227"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           style="color: #205f6e;">
+                            Wait, Am I Being Creepy?
+                            Awkward Encounters, Intercultural
+                            Communication and Ethical Reflexivity
+                            in Field Work
+                        </a> (2026).
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            Co-authored book chapter.
+                        </span>
+                    </p>
+
+                    <p>
+                        <a href="https://programmaticperspectives.cptsc.org/index.php/jpp/article/view/56"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           style="color: #205f6e;">
+                            The Emergence of Jamboard Usage as a
+                            Technical Communication Tool In a
+                            Covid-19 Classroom
+                        </a> (2024).
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>Programmatic Perspectives.</em>
+                            Published in the collection recognized
+                            with the 2025 NCTE/CCCC Best Original
+                            Collection of Essays in Technical and
+                            Scientific Communication award.
+                        </span>
+                    </p>
+
+                </div>
+
+                <h3>Accepted and Forthcoming Scholarship</h3>
+
+                <div style="font-size: 19px; line-height: 1.8;">
+
+                    <p>
+                        Charting Ethical and Digital Possibilities,
+                        An Interview with Dr. Gavin P. Johnson on
+                        the Field’s Evolving Landscape.
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>Digital Decades Histories &amp;
+                            Future of Computers and Composition.</em>
+                            WAC Clearinghouse and University Press
+                            of Colorado.
+                            Accepted with minor revisions.
+                        </span>
+                    </p>
+
+                    <p>
+                        Queer Silence, Pandemic Teaching, and
+                        Mental Health: Challenging Obstacles
+                        Through Writing Studies.
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>Mental Health in Writing Programs:
+                            Breaking the Silence.</em>
+                            Utah State University Press.
+                            Accepted; forthcoming.
+                        </span>
+                    </p>
+
+                    <p>
+                        What Does the State Fear About Connection?
+                        Review of <em>Abolitionist Intimacies:
+                        Queer and Trans Migrants against the
+                        Deportation State</em> by Eithne Luibhéid.
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>TSQ: Transgender Studies Quarterly.</em>
+                            Accepted; forthcoming.
+                        </span>
+                    </p>
+
+                    <p>
+                        Review of <em>Minor Troubles:
+                        Racial Figurations of Youth Sexuality
+                        and Childhood’s Queerness.</em>
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>Peitho: Journal of the Coalition
+                            of Feminist Scholars in the History
+                            of Rhetoric &amp; Composition.</em>
+                            Accepted; forthcoming.
+                        </span>
+                    </p>
+
+                </div>
+
+                <h3>Current Research Projects</h3>
+
+                <div style="font-size: 19px; line-height: 1.8;">
+
+                    <p>
+                        Sorting Desire: Queer Worldmaking,
+                        Visibility, and the Gay Male Body.
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>Argot: A Journal of Queer
+                            and Trans Rhetorics.</em>
+                            Proposal accepted; in progress.
+                        </span>
+                    </p>
+
+                    <p>
+                        Designing for Queer Communities with and
+                        around Generative AI: A Critical AI Literacy
+                        Assignment for Technical Communication.
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>Designing with Generative AI in
+                            Technical and Professional Communication:
+                            Critical Perspectives, Practices,
+                            and Pedagogies.</em>
+                            Provisionally accepted.
+                        </span>
+                    </p>
+
+                    <p>
+                        Teaching with Generative AI: Evolving
+                        Practices in Technical Communication and UX.
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>The Mega Journal.</em>
+                            In progress.
+                        </span>
+                    </p>
+
+                    <p>
+                        Beyond Endurance: Queer Latinx Joy,
+                        Refusal, and Feminist Rhetorical Resilience.
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>Peitho.</em>
+                            In progress.
+                        </span>
+                    </p>
+
+                    <p>
+                        Interface Closets: Queering Technical
+                        Documentation through the Rhetorics
+                        of Digital Identity.
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>Queering Professional and Technical
+                            Communication: Intersectional Approaches
+                            to Theory and Practice.</em>
+                            Abstract accepted; chapter in preparation.
+                        </span>
+                    </p>
+
+                    <p>
+                        Sensemaking across Disciplinary Boundaries:
+                        An Interview on Writing Studies after
+                        the De-chartering of CCCC.
+                        <br>
+                        <span style="font-size: 16px; color: #555555;">
+                            <em>The WAC Journal.</em>
+                            Proposal accepted; in progress.
+                        </span>
+                    </p>
+
+                </div>
+
+                <h3>Selected Awards and Recognition</h3>
+
+                <div style="font-size: 19px; line-height: 1.8;">
+
+                    <p>
+                        <strong>2027</strong> —
+                        Modern Language Association (MLA)
+                        Conference Travel Grant.
+                    </p>
+
+                    <p>
+                        <strong>2026</strong> —
+                        Texas Tech University Stotzer TCRH Scholarship.
+                    </p>
+
+                    <p>
+                        <strong>2025</strong> —
+                        NCTE/CCCC Best Original Collection of Essays
+                        in Technical and Scientific Communication
+                        (contributing author).
+                    </p>
+
+                    <p>
+                        <strong>2024–2028</strong> —
+                        J.T. and Margaret Talkington Graduate
+                        Fellowship, Texas Tech University.
+                    </p>
+
+                </div>
+
+                <h3>Scholarly Collaboration</h3>
+
+                <div style="background-color: #ffffff;
+                            border-left: 4px solid #8acdc6;
+                            padding: 20px 25px;
+                            margin: 20px 0 30px;">
+
+                    <p style="margin-top: 0;">
+                        Ornelas welcomes opportunities for scholarly
+                        collaboration, co-authored publications,
+                        conference presentations, digital scholarship,
+                        and pedagogical projects related to his
+                        research and teaching interests.
+                    </p>
+
+                    <p style="margin-bottom: 0;">
+                        <strong>Contact:</strong>
+
+                        <a href="mailto:daviorne@ttu.edu"
+                           style="color: #205f6e;">
+                            daviorne@ttu.edu
+                        </a>
+                    </p>
+
+                </div>
+
+                <div class="profile-links">
+
+                    <a href="https://www.depts.ttu.edu/english/grad/tcr-phd/students/ornelas-david.php"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Texas Tech University Academic Profile
+                    </a>
+
+                    <span aria-hidden="true">|</span>
+
+                    <a href="mailto:daviorne@ttu.edu">
+                        Email
+                    </a>
+
+                </div>
+
+                <p style="font-size: 15px;
+                          font-style: italic;
+                          color: #555555;
+                          margin-top: 20px;">
+                    Source: David Ornelas, Curriculum Vitae,
+                    updated December 14, 2026.
+                </p>
+
+            </section>
+
+        </div>
+
+        <!-- PREVIOUS AND NEXT PAGE -->
+
+        <div class="page-navigation">
+
+            <a href="takeaways.html">
+                &larr; Takeaways
             </a>
-        </p>
 
-    </div>
+            <a href="references.html">
+                References &rarr;
+            </a>
 
-    <!-- PROFESSIONAL LINKS -->
+        </div>
 
-    <div class="profile-links">
+    </main>
 
-        <a href="https://www.depts.ttu.edu/english/grad/tcr-phd/students/ornelas-david.php"
-           target="_blank"
-           rel="noopener noreferrer">
-            Texas Tech University Academic Profile
-        </a>
+    <footer></footer>
 
-        <span aria-hidden="true">|</span>
+</div>
 
-        <a href="mailto:daviorne@ttu.edu">
-            Email
-        </a>
+<!-- INTERACTIVE CONTRIBUTOR PROFILES -->
 
-    </div>
+<script>
 
-    <!-- SOURCE ATTRIBUTION -->
+    const contributorCards =
+        document.querySelectorAll('.contributor-card');
 
-    <p style="
-        font-size: 15px;
-        font-style: italic;
-        color: #555555;
-        margin-top: 20px;
-    ">
-        Source: David Ornelas, Curriculum Vitae,
-        updated December 14, 2026.
-    </p>
+    const profilePanels =
+        document.querySelectorAll('.profile-panel');
 
-</section>
-
-            </div>
-
-            <!-- PREVIOUS AND NEXT PAGE -->
-
-            <div class="page-navigation">
-
-                <a href="takeaways.html">
-                    &larr; Takeaways
-                </a>
-
-                <a href="references.html">
-                    References &rarr;
-                </a>
-
-            </div>
-
-        </main>
-
-        <footer></footer>
-
-    </div>
-
-    <!-- INTERACTIVE CONTRIBUTOR PROFILES -->
-
-    <script>
-
-        const contributorCards =
-            document.querySelectorAll('.contributor-card');
-
-        const profilePanels =
-            document.querySelectorAll('.profile-panel');
-
-        function showProfile(profileId) {
-
-            contributorCards.forEach(function(card) {
-
-                const isSelected =
-                    card.dataset.profile === profileId;
-
-                card.classList.toggle('active', isSelected);
-
-                card.setAttribute(
-                    'aria-pressed',
-                    String(isSelected)
-                );
-
-            });
-
-            profilePanels.forEach(function(panel) {
-
-                panel.hidden = panel.id !== profileId;
-
-            });
-
-        }
+    function showProfile(profileId) {
 
         contributorCards.forEach(function(card) {
 
-            card.addEventListener('click', function() {
+            const isSelected =
+                card.dataset.profile === profileId;
 
-                showProfile(card.dataset.profile);
+            card.classList.toggle('active', isSelected);
 
-            });
+            card.setAttribute(
+                'aria-pressed',
+                String(isSelected)
+            );
 
         });
 
-        // Display Joe Moses by default.
+        profilePanels.forEach(function(panel) {
 
-        showProfile('moses');
+            panel.hidden = panel.id !== profileId;
 
-    </script>
+        });
+
+    }
+
+    contributorCards.forEach(function(card) {
+
+        card.addEventListener('click', function() {
+
+            showProfile(card.dataset.profile);
+
+        });
+
+    });
+
+    // Display Joe Moses by default.
+
+    showProfile('moses');
+
+</script>
 
 </body>
 </html>
